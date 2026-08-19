@@ -1,0 +1,79 @@
+{
+  "ava": {
+    "failWithoutAssertions": true,
+    "files": [
+      "src/test/**/*.test.js"
+    ]
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^3.1.3",
+    "@dotenvx/dotenvx": "^1.49.0",
+    "@google-cloud/local-auth": "2.1.0",
+    "@tailwindcss/postcss": "^4.0.6",
+    "@tailwindcss/typography": "^0.3.1",
+    "@typesafejs/eslint-config": "^0.2.5",
+    "alpinejs": "^2.6.0",
+    "ava": "^5.1.0",
+    "axios": "~1.1.3",
+    "browser-sync": "^2.27.6",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.2",
+    "cssnano": "^4.1.10",
+    "eslint": "^8.57.1",
+    "express": "^4.19.2",
+    "googleapis": "^109.0.1",
+    "googleapis39": "npm:googleapis@39",
+    "html-metadata": "^1.7.1",
+    "html-minifier": "^4.0.0",
+    "js-yaml": "^3.14.0",
+    "jsdom": "^20.0.3",
+    "lodash": "^4.17.21",
+    "luxon": "^1.25.0",
+    "markdown-it": "^12.3.2",
+    "markdown-it-for-inline": "^0.1.1",
+    "markdown-spellcheck": "^1.3.1",
+    "npm-run-all": "^4.1.5",
+    "pnpm": "^7.19.0",
+    "postcss-cli": "^8.3.1",
+    "prettier": "3.5.3",
+    "prismjs": "^1.21.0",
+    "standard": "^17.1.2",
+    "time-require": "^0.1.2",
+    "typescript": "^4.4.4",
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@types/axios": "^0.14.0",
+    "@types/jsdom": "^20.0.1",
+    "autoprefixer": "^10.3.7",
+    "axios": "^1.1.3",
+    "chalk": "^4.1.2",
+    "core-js": "3",
+    "html-react-parser": "^1.4.10",
+    "lodash.filter": "^4.6.0",
+    "markdown-it-front-matter": "^0.2.3",
+    "markdown-it-link-preview": "^1.1.1",
+    "moment": "^2.29.4",
+    "node-cache": "^5.1.2",
+    "nunjucks": "^3.2.4",
+    "playwright": "^1.55.0",
+    "pm2": "^6.0.13",
+    "postcss": "^8.3.11",
+    "postcss-scss": "^4.0.9",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "tailwindcss": "^4.0.6",
+    "xml2js": "^0.6.2"
+  },
+  "engines": {
+    "node.bak": ">=16.15.0 <17.0.0"
+  },
+  "scripts": {
+    "build": "pnpm install",
+    "dev": "env ENV=dev node bin/serve.js",
+    "start": "node bin/serve.js"
+  },
+  "version": "0.4.0"
+}

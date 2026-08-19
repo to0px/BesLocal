@@ -1,0 +1,145 @@
+---
+title: For Cyara Customers
+date: 2025-05-16
+layout: layout
+permalink: /for-cyara-customers/
+author: John Kelvie
+---
+<style>
+  
+  .description li {
+    margin-bottom: 1vh;
+    /* list-style-type: disc; */
+    /* margin-left: 3vw; */
+  }
+
+  .cyara-benefit {
+    background-color: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 25vh;
+    margin-bottom: auto;
+    margin-left: auto;
+    margin-top: auto;
+    margin-right: auto;
+    padding: 2vh;
+    text-wrap: wrap;
+    width: 25vh;
+  }
+
+  .cyara-benefit .description {
+    font-family: Poppins;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 110%;
+    margin-top: 3vh;
+    text-align: center
+  }
+
+  .cyara-benefit .icon img {
+    height: 12vh;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cyara-gradient {
+    background: 
+      linear-gradient(180deg, #281e55 0%),
+      linear-gradient(180deg, transparent 0%, #8000FF80 66%, #FFFFFF 100%);
+    background-blend-mode: lighten;
+  }
+
+   @media (width <= 48rem) {
+      .cyara-benefit {
+        margin-left: 20vw;
+        margin-right: 20vw;
+        margin-top: 5vh;
+        width: 100%;
+      }
+   }
+</style>
+<div class="cyara flex flex-col">
+  <div class="bg-[#F5F5F5] flex flex-col w-full">
+    <div class="bg-[#F5F5F5] flex flex-row mx-auto mb-20 mt-10 max-md:flex-wrap max-md:mt-0">
+      <!-- Title and headline-->
+      <div class="flex flex-col max-w-[35vw] mr-20 mt-15 max-md:max-w-full max-md:mx-10 3xl:max-w-[25vw] 3xl:mr-30">
+        <h1 class="leading-[120%] !text-left text-(--primary-color-deep-purple) !text-[36px] title">The Leading Alternative to Cyara for IVR, IVA, and Chatbot QA</h1>
+        <div class="flex flex-col font-(family-name:--primary-font) mt-5 text-(--primary-color-deep-purple) text-[18px] w-full">
+          <p>
+            Automate testing and monitoring with a simpler, faster, and more affordable platform.
+            Bespoken helps teams catch issues before they reach your customers.
+          </p>
+          <br>
+          <ul>
+            <li>✅ Automated testing in minutes</li>
+            <li>✅ 24/7 monitoring</li>
+            <li>✅ Full-feature access with no hidden fees</li>
+            <li>✅ Fast, expert support you’ll actually love</li>
+          </ul>
+          <br>
+          <p>Trusted by companies like:</p>
+          <div class="flex flex-row gap-x-3 gap-y-5 mt-5 md:max-h-[5vh] max-md:flex-wrap max-md:text-center">
+            <img class="max-h-full max-md:mx-auto max-md:max-h-[7vh]" src="/static/image/logo-bnp-paribas.png" />
+            <img class="max-h-full px-5 max-md:mx-auto max-md:max-h-[7vh]" src="/static/image/logo-cardinal-health.png" />
+            <img class="max-h-full px-5 max-md:mx-auto max-md:max-h-[7vh]" src="/static/image/logo-ibm.png" />
+          </div>
+        </div>
+      </div>
+      <div class="max-md:w-full">
+        {% include "./includes/cta-contact.html" %}
+      </div>
+    </div>
+  </div>
+  <div class="cyara-gradient flex flex-col min-h-[50vh] w-full">
+    <div class="flex flex-row gap-x-10 mx-auto my-auto max-md:flex-wrap">
+      <div class="cyara-benefit">
+        <div class="icon">
+          <img src="/static/image/feature-wallet.svg" />
+        </div>
+        <div class="description">
+         Budget Friendly
+        </div>
+      </div>
+      <div class="cyara-benefit">
+        <div class="icon">
+          <img src="/static/image/feature-comment-alt-heart.svg" />
+        </div>
+        <div class="description">
+          Best-in-Industry Support
+        </div>
+      </div>
+      <div class="cyara-benefit">
+        <div class="icon">
+          <img src="/static/image/benefit-box.svg" />
+        </div>
+        <div class="description">
+         All-In-One Package
+        </div>
+      </div>
+
+      <div class="cyara-benefit">
+        <div class="icon">
+          <img src="/static/image/feature-brain.svg" />
+        </div>
+        <div class="description">
+         AI First
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-[#F5F0FF] flex-row mt-12 mx-auto px-[5vw] py-10 rounded-[10vw] max-w-[80vw] max-md:max-w-[80vw] 3xl:max-w-[60vw]">
+    <div><img class="h-[10vh] mb-5 mx-auto" src="/static/image/logo-mercedes-benz-without-text.png" /></div>
+    <div class="text text-center italic">
+      “Bespoken helped Mercedes Benz R&D deliver exceptional quality for its connected car voice interaction experiences – quality which is synonymous with the Mercedes-Benz name.”
+    </div>
+    <div class="mt-5 text-center">
+      <span class="font-bold uppercase">Robert Brucchardt</span><span>&nbsp;&nbsp;|&nbsp;&nbsp;Senior Software Engineer&nbsp;&nbsp;|&nbsp;&nbsp;</span><span>Mercedes-Benz R&D NA</span>
+    </div>
+  </div>
+  <div>
+    <div class="headline mb-10 mt-10">Want to learn more? Click below to learn about our core products</div>
+    {% include "./includes/cards.html" %}
+    <div class="mb-20"></div>
+  </div>
+</div>

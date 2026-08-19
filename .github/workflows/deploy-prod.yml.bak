@@ -1,0 +1,30 @@
+name: Deploy To Prod
+
+# We deploy to prod when a tag is created with format of 0.6.6
+on:
+  # push:
+  #   tags: 
+  #     - '*.*.*'
+env:
+  GH_TOKEN: ${{secrets.GH_TOKEN}}
+
+jobs:
+  apply: 
+    runs-on: ubuntu-latest
+    steps:
+    - name: Setup
+      run: |
+        echo "Running workflow 9"
+    
+    - name: Call
+      run: |
+        gh workflow run apply.yml -R bespoken/terraform --ref main -f ENVIRONMENT=website/prod -f REF=${{ github.ref_name }} -f COMMIT=${GITHUB_SHA}
+
+  # run:
+  #   permissions:
+  #     contents: read
+  #     pull-requests: write
+  #   uses: bespoken/terraform/.github/workflows/apply.yml@main
+  #   with:
+  #     ENVIRONMENT: website/dev
+  #     REF: ${GITHUB_HEAD_REF}

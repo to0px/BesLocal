@@ -1,0 +1,319 @@
+﻿---
+title: Automated IVR Testing
+date: 2025-05-16
+layout: layout
+permalink: /ivr-testing/
+author: John Kelvie
+header_variant: logo-only
+---
+<style>
+  .ivr-section {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1100px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ivr-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+  }
+
+  .ivr-logo-row img {
+    height: 28px;
+  }
+
+  .ivr-testimonial {
+    align-items: center;
+    background: #f5f0ff;
+    border-radius: 90px;
+    display: flex;
+    gap: 24px;
+    padding: 28px 32px;
+  }
+
+  .ivr-testimonial img {
+    height: 96px;
+    width: 96px;
+  }
+
+  .ivr-cta-card {
+    background: #ffffff;
+    border-radius: 46px;
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.16);
+    padding: 48px 60px;
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .ivr-cta-robot {
+    height: 220px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.32));
+    margin-right: -230px;
+    margin-bottom: -160px;
+  }
+
+  .ivr-cta-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1050px;
+  }
+  .titleb {
+    text-align: left;
+    margin-left: 0px;
+  }
+  .w-85{
+    width: 85%;
+  }
+
+  @media (max-width: 900px) {
+    .ivr-testimonial {
+      flex-direction: column;
+      text-align: center;
+    }
+    .ivr-cta-card {
+      padding: 28px;
+    }
+    .ivr-cta-wrapper {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .ivr-cta-robot {
+      margin: 0 auto;
+      height: 150px;
+    }
+  }
+</style>
+
+<div class="flex flex-col text-(--primary-color-deep-purple)  font-(family-name:--primary-font)  text-[18px] w-full">
+  <!-- Hero -->
+  <div class="bg-white py-14">
+    <div class="ivr-section flex flex-col gap-12 lg:flex-row lg:items-center">
+      <div class="flex flex-col gap-4 lg:w-7/12 text-(--primary-color-deep-purple)">
+        <h1 class="leading-tight font-bold !text-[36px] title titleb">
+          Reduce IVR testing <br /> time by 90%
+        </h1>
+        <p class="">
+          Test every menu, prompt, and path automatically - no manual QA. Bespoken helps teams catch issues before they impact your customers.
+        </p>
+        <ul class="mt-1 space-y-2 ">
+          <li class="flex items-start gap-2">
+            <span class="mt-[2px] inline-flex h-5 w-5 items-center justify-center rounded bg-green-500 text-white text-xs font-bold">&#10003;</span>
+            <span>End-to-end automated tests</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-[2px] inline-flex h-5 w-5 items-center justify-center rounded bg-green-500 text-white text-xs font-bold">&#10003;</span>
+            <span>Real-time alerts &amp; 24/7 monitoring</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-[2px] inline-flex h-5 w-5 items-center justify-center rounded bg-green-500 text-white text-xs font-bold">&#10003;</span>
+            <span>Multilingual &amp; multi-accent testing</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-[2px] inline-flex h-5 w-5 items-center justify-center rounded bg-green-500 text-white text-xs font-bold">&#10003;</span>
+            <span>Fast, expert support you'll actually love</span>
+          </li>
+        </ul>
+        <div class="mt-4 text-[14px] font-semibold">Trusted by companies like</div>
+        <div class="ivr-logo-row flex flex-row flex-wrap items-center gap-5">
+          <img src="/static/image/logo-epcor.png" alt="EPCOR" />
+          <img src="/static/image/logo-bnp-paribas-purple.png" alt="BNP Paribas" />
+          <img src="/static/image/logo-horizon-purple.png" alt="Horizon" />
+        </div>
+      </div>
+      <div class="lg:w-5/12">
+        {% include "./includes/cta-contact.html" %}
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="py-16 bg-[#f8f8ff] text-(--primary-color-deep-purple)  font-(family-name:--primary-font)">
+    <div class="ivr-section flex flex-col gap-10">
+      <h1 class="text-center !text-[24px] md:!text-[34px] title">How Bespoken automates IVR testing</h1>
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div class="space-y-4">
+          <div>
+            <div class="font-bold">1. Import IVR flows</div>
+            <div>Use our automated crawler, or directly import your test flows from Excel.</div>
+          </div>
+          <div>
+            <div class="font-bold">2. Refine test flows</div>
+            <div>Update tests to focus on specific paths, prompts and expectations.</div>
+          </div>
+          <div>
+            <div class="font-bold">3. Run automated calls</div>
+            <div>Test every menu, prompt, ASR response, and route in minutes.</div>
+          </div>
+          <div>
+            <div class="font-bold">4. Get detailed results instantly</div>
+            <div>Audio, transcripts, logs, and pass/fail reporting - all in one dashboard.</div>
+          </div>
+        </div>
+        <div class="">
+          <img src="/static/image/screenshot-ivr-test.png" class="w-full rounded" alt="Monitoring results" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why teams choose -->
+  <div class="py-16 bg-white text-(--primary-color-deep-purple)">
+    <div class="ivr-section flex flex-col gap-10">
+      <h1 class="text-center !text-[24px] md:!text-[34px] title">Why teams choose Bespoken</h1>
+      <div class="grid gap-10 lg:grid-cols-2 items-center">
+        <div class="space-y-5">
+          <div>
+            <div class="font-bold">90% less testing time</div>
+            <div>Automate repetitive tasks and free your team from manual dialing.</div>
+          </div>
+          <div>
+            <div class="font-bold">Always-on reliability</div>
+            <div>24/7 synthetic monitoring alerts you when something breaks.</div>
+          </div>
+          <div>
+            <div class="font-bold">True global testing</div>
+            <div>Support for 100+ locales, accents, and languages.</div>
+          </div>
+        </div>
+        <div class="">
+          <img src="/static/image/screenshot-ivr-monitoring-results.png" class="w-85 rounded" alt="Monitoring dashboard" />
+        </div>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-2 items-center">
+        <div class="">
+          <img src="/static/image/screenshot-logos-ivr-testing.png" class="w-full rounded" alt="Monitoring results sample" />
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="font-bold">Works with any IVR</div>
+            <div>Amazon Connect, Genesys, Avaya, Twilio, Cisco, NICE, Five9 - if it has a number, we can test it.</div>
+          </div>
+          <div>
+            <div class="font-bold">Zero engineering required</div>
+            <div>Start testing in minutes, not weeks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trusted -->
+  <div class="py-16 bg-[#f8f8ff]">
+    <div class="ivr-section flex flex-col gap-8  font-bold text-(--primary-color-deep-purple) ">
+      <h1 class="text-center !text-[24px] md:!text-[34px] title">Trusted by leading enterprises</h1>
+      <div class="flex flex-row flex-wrap items-center justify-center gap-8 text-center">
+        <img class="h-[32px]" src="/static/image/logo-tmobile.png" alt="T-Mobile" />
+        <img class="h-[26px]" src="/static/image/logo-epcor.png" alt="EPCOR" />
+        <img class="h-[26px]" src="/static/image/logo-roku.png" alt="Roku" />
+        <img class="h-[32px]" src="/static/image/logo-barclays.png" alt="barclays" />
+        <img class="h-[32px]" src="/static/image/logo-cardinal-health-purple.png" alt="Cardinal Health" />
+        <img class="h-[32px]" src="/static/image/logo-disney.png" alt="Disney" />
+      </div>
+      <div class="ivr-testimonial mx-auto max-w-[900px]">
+        <img src="/static/image/logo-mercedes-benz-without-text.png" alt="Mercedes-Benz" />
+        <div class="flex flex-col gap-3">
+          <div class="italic leading-relaxed">
+            "We have helped Mercedes Benz R&amp;D deliver exceptional quality for its connected car voice interaction experiences &mdash; quality which is synonymous with the Mercedes-Benz name."
+          </div>
+          <div class="text-[13px] font-semibold tracking-wide">
+            ROBERT BRUCCHARDT | Senior Software Engineer | Mercedes-Benz R&amp;D NA
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integrations -->
+  <div class="py-16 bg-white text-(--primary-color-deep-purple)">
+    <div class="ivr-section flex flex-col gap-10">
+      <h1 class="text-center font-bold !text-[24px] md:!text-[34px] title">Built for modern contact centers</h1>
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div class="space-y-4">
+          <div>Via our seamless integrations with:</div>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Development tools:</strong> GitHub, GitLab, Jenkins, Jira</li>
+            <li><strong>Observability tools:</strong> Amazon CloudWatch, Datadog, Splunk, New Relic, &amp; API, and other monitoring dashboards (just ask - if you already have it, we will add it!)</li>
+          </ul>
+          <div>Automated testing fits directly into your development and QA workflow.</div>
+        </div>
+        <div class="">
+          <img src="/static/image/screenshot-logos-tools-ivr-testing.png" class="w-full rounded" alt="Monitoring report" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="py-16 bg-[#f8f8ff]  text-(--primary-color-deep-purple)">
+    <div class="ivr-section flex flex-col gap-8">
+      <h1 class="text-center font-bold !text-[24px] md:!text-[34px] title">Frequently Asked Questions</h1>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div>
+          <div class="font-bold">Does it work with any IVR?</div>
+          <div>Yes - if you have a phone number, we can test it.</div>
+        </div>
+        <div>
+          <div class="font-bold">How long does setup take?</div>
+          <div>Most teams run their first automated test in under 15 minutes.</div>
+        </div>
+        <div>
+          <div class="font-bold">Do I need engineers to get started?</div>
+          <div>No. Bespoken is designed to be fully self-serve.</div>
+        </div>
+        <div>
+          <div class="font-bold">Can I test in multiple languages?</div>
+          <div>Yes. We support 100+ locales and accents.</div>
+        </div>
+        <div>
+          <div class="font-bold">Do you offer continuous monitoring?</div>
+          <div>Yes - Bespoken can run synthetic calls 24/7 to alert you of failures.</div>
+        </div>
+        <div>
+          <div class="font-bold">Do you support load/peak/performance testing?</div>
+          <div>Yes - Bespoken provides software and services for comprehensive scalability testing.</div>
+        </div>
+        <div>
+          <div class="font-bold">Do you support simulated agents?</div>
+          <div>Yes. Our simulated agents handle calls and chats like real agents, including post-call work and capturing interaction details for automated test verification.</div>
+        </div>
+        <div>
+          <div class="font-bold">Do you use Generative AI for testing?</div>
+          <div>Yes. We use generative AI to create test data, evaluate system responses, and suggest prompt and response improvements. All AI features are optional.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div class="relative overflow-hidden text-white" style="background: linear-gradient(180deg, #241a4f 0%, #3d2d84 45%, #7a2df5 75%, #ffffff 100%);">
+    <div class="absolute inset-x-0 bottom-[-40px] h-[240px]" style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 80%, rgba(255,255,255,1) 100%); pointer-events:none;"></div>
+    <div class="ivr-section relative flex flex-col items-center gap-4 py-14 text-center">
+      <div class="text-[22px] font-semibold">Ready to automate your IVR testing?</div>
+      <div class="h-[2px] w-12 rounded-full bg-white/80"></div>
+      <div class="ivr-cta-wrapper mt-10">
+        <img src="/static/image/robo-robollama-cta.png" class="ivr-cta-robot" alt="Bespoken bot" />
+        <div class="ivr-cta-card text-(--primary-color-deep-purple)">
+          <div class="text-[28px] leading-[1.35] font-semibold text-(--primary-color-deep-purple)">
+            See how fast, accurate and reliable your IVR can be with automated<br class="hidden md:block" /> testing from <span class="text-(--primary-color-blue)">Bespoken AI</span>
+          </div>
+            <div class="mt-8 flex justify-center lg:justify-end">
+              <a href="#"
+                onclick="document.querySelector('.form input')?.focus(); return false;"
+                class="inline-flex items-center justify-center rounded-full border-2 border-(--primary-color-medium) px-10 py-3 text-[15px] font-bold text-(--primary-color-medium) hover:bg-(--primary-color-medium) hover:text-white transition-colors">
+                REQUEST A FREE DEMO
+              </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,434 @@
+---
+title: Pricing
+centered: true
+date: 2025-03-04
+layout: layout
+permalink: /pricing/
+author: John Kelvie
+---
+<style>
+  .amount {
+    letter-spacing: -1.5px;
+  }
+  
+  .body {
+    background-color: white;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-width: 0px;
+    padding-bottom: 2vw;
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-top: 2vw;
+  }
+
+  .cta {
+    margin-bottom: 2vh;
+  }
+
+  .cta button {
+    background-color: black;
+    border-color: black;
+    color: white;
+    width: 100%;
+  }
+
+  .description {
+    font-size: 12pt;
+    margin-bottom: 2vh;
+  }
+
+  .enterprise .body {
+    background: linear-gradient(210deg, var(--primary-color-medium) 0%, var(--primary-color-medium) 20%, var(--primary-color-blue) 100%);  
+    background-blend-mode: lighten;
+    /* background-color: var(--primary-color-blue); */
+    border-color: transparent;
+    border-top-color: white;
+    color: white;
+  }
+
+  .enterprise .button {
+    background-color: white;
+    border-color: white;
+    color: black;
+  }
+
+  .enterprise .amount {
+    letter-spacing: -2.5px;
+  }
+
+  .enterprise .header {
+    background-color: var(--primary-color-medium);
+    border-bottom: solid 2px white;
+  }
+  
+  .features {
+    margin-bottom: 2vh;
+  }
+
+  .guided .body {
+    border-color: var(--primary-color-blue); 
+  }
+
+  .guided .header {
+    background-color: var(--primary-color-blue);
+  }
+  
+  .tier .header {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    color: white;
+    font-size: 28px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .headline {
+    font-size: 60px;
+    line-height: 100%; 
+    margin-bottom: 5vh;
+  }
+
+  .icon {
+    display: inline;
+    fill: green;
+    stroke: green;
+    margin-bottom: auto;
+    margin-top: auto;
+    width: 2vw;
+  }
+
+  .info {
+    margin-left: 0.5vw;
+  }
+
+  ol {
+    font-family: Poppins;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  ol li {
+    list-style-type: disc;
+    margin-left: 10px;
+  }
+
+  .packages .tier {
+    max-width: 40vw;
+  }
+
+  .packages .amount {
+    font-size: 36px;  
+  }
+
+  .packages .cta button {
+    background-color: white;
+    border-color: var(--primary-color-medium);
+    color: var(--primary-color-medium);
+  }
+
+  .packages .features {
+    font-family: var(--primary-font);
+    font-size: 16px;
+    margin-bottom: 2vh;
+  }
+
+  .packages .features div {
+    margin-bottom: 3vh;
+    text-align: left;
+  }
+
+  .packages .header, .packages .body {
+    border-color: transparent;
+  }
+
+  .packages .header {
+    background-color: white;
+    border-bottom: solid 2px var(--primary-color-medium);
+    color: var(--primary-color-medium);
+  }
+
+  .price {
+    line-height: 200%;
+    text-align: center;
+    margin-bottom: 2vh;
+  }
+
+  .price .amount {
+    font-size: 48px;
+  }
+
+  .price .unit {
+    font-size: 10pt;
+  }
+
+  .pricing {
+    font-family: Poppins;
+  }
+
+  .self-serve .header {
+    background-color: var(--primary-color-medium);
+  }
+
+  .self-serve .body {
+    border-color: var(--primary-color-medium);
+  }
+
+  .quota {
+    margin-bottom: 2vh;
+    text-align: center;
+  }
+
+  .quantity {
+    font-weight: bold;
+  }
+
+  .support {
+    text-align: center;
+  }
+  
+  .tier {
+    max-width: 25vw;
+  }
+
+  .tier .header {
+    padding-bottom: 2vw;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    padding-top: 2vw;
+  }
+
+  .trigger {
+    cursor: pointer;
+    text-decoration: underline dotted;
+  }
+
+
+  @media (width <= 48rem) { 
+    .packages .tier {
+      height: unset;
+      margin-bottom: 4vh;
+      max-width: 100%;
+    }    
+    
+    .packages .tier .body {
+      padding-left: 5vw;
+      padding-right: 5vw;
+    }    
+
+    .price {
+      padding-top: 2vh;
+    }
+
+    .pricing {
+      flex-wrap: wrap;
+    }
+
+    .section-packages {
+      padding: 5vw;
+    }
+
+    .tier {
+      margin-bottom: 5vh;
+      margin-left: 5vw;
+      margin-right: 5vw;
+      max-width: 100%;
+    }
+  }
+
+</style>
+
+<script type="module">
+  import Popup from '/static/js/popup.js'
+  Popup.create('.channels',`We support the following channels:
+    <ol>
+      <li>Amazon Alexa</li>
+      <li>Amazon Lex</li>
+      <li>Email</li>
+      <li>Google Assistant</li>
+      <li>Google Dialogflow</li>
+      <li>IBM Watson</li>
+      <li>IVR</li>
+      <li>SMS</li>
+      <li>Webchat</li>
+      <li>WhatsApp</li>
+    </ol>
+    ...and more :-) If it's not here, ask us. We may either already have it or will add support for it.
+  `)
+
+  Popup.create('.metrics',`We provide the following metrics as part of our load tests:
+    <ol>
+      <li>Calls initiated per second</li>
+      <li>Connections per second</li>
+      <li>Error Code</li>
+      <li>MOS Score</li>
+      <li>Success/failure per second</li>
+      <li>Throughput per second</li>
+    </ol>
+    ...and more :-) We also have the ability to capture custom metrics where needed - inquire with our team.
+  `)
+</script>
+
+{% macro check() %}
+  <img class="icon check mr-2" src="/static/image/icon-check-circle.svg" />
+{% endmacro %}
+
+{% macro checkwhite() %}
+  <img class="icon check mr-2" src="/static/image/icon-check-circle-white.svg" />
+{% endmacro %}
+
+{% macro times() %}
+  <img class="icon times mr-2" src="/static/image/icon-times-circle.svg" />
+{% endmacro %}
+
+<div class="flex flex-col gradient-blend">
+  <div class="headline text-white max-md:mx-1"><span class="font-bold">Choose the plan</span><br> that fits your scale</div>
+  <div class="max-w-[50vw] mx-auto mb-[5vh] text-center text-normal text-white">Different options to best suit your testing needs: test yourself, or with some guided help, or let us set up testing for you.  Get started today for free with our limited, 14-day free trial!</div>
+  <div class="flex flex-row mx-auto page-margin pricing space-x-10 max-md:space-x-0">
+    <div class="flex flex-col self-serve tier">
+      <div class="flex flex-col header">
+        <div><span class="font-bold">Self-Serve</span><br>Professional</div>
+      </div>
+      <div class="flex flex-col body">
+        <div class="price"><span class="amount">$2,000</span><span class="price unit">/month</span></div>
+        <div class="description">
+          Get started on your own! Create, manage, and run tests completely self-serve.
+        </div>
+        <div class="cta"><button class="button cursor-pointer" onclick="window.open('https://dashboard.bespoken.ai/signup', '_blank')">Start For Free</button></div>
+        <div class="features">
+          {{ check() }} Functional testing<br>
+          {{ check() }} Continuous monitoring<br>
+          {{ check() }} AI Explorer<br>
+          {{ check() }} <span class="channels popup trigger">All Channels</span> Except WhatsApp<br>
+          {{ check() }} Enterprise Integrations<br>
+          {{ times() }} Model Testing<br>
+          {{ times() }} Dedicated Support Channel<br>
+          {{ times() }} Quarterly Tuneups<br>
+          {{ times() }} Testing-as-a-service<br>
+          {{ times() }} Enterprise SSO<br>
+          {{ times() }} Custom SLA<br>
+          {{ times() }} On-Prem Deployment<br>
+          {{ times() }} VPC Deployment<br>
+        </div>
+        <div class="quota">
+          <span class="quantity">5,000 interactions</span> per month<br>
+          <span class="quantity">1 user</span> per account.
+        </div>
+        <div class="support">
+          Self-service help, including training videos, documentation and email support.
+        </div>
+      </div>
+    </div>
+  
+    <div class="flex flex-col guided tier">
+      <div class="flex flex-col rounded-t-md header">
+        <div><span class="font-bold">Guided</span><br>Professional</div>
+      </div>
+      <div class="flex flex-col body">
+        <div class="price"><span class="amount">$3,000</span><span class="price unit">/month</span></div>
+        <div class="description">
+          Test and monitor an entire system with expert guidance from the Bespoken team.
+        </div>
+        <div class="cta"><button class="button cursor-pointer" onclick="window.open('https://dashboard.bespoken.ai/signup', '_blank')">Start For Free</button></div>
+        <div class="features">
+          {{ check() }} Functional testing<br>
+          {{ check() }} Continuous monitoring<br>
+          {{ check() }} AI Explorer<br>
+          {{ check() }} <span class="channels popup trigger">All Channels</span><br>
+          {{ check() }} Enterprise Integrations<br>
+          {{ check() }} Model Testing<br>
+          {{ check() }} Dedicated Support Channel<br>
+          {{ check() }} Quarterly Tuneups<br>
+          {{ check() }} Enterprise SSO<br>
+          {{ times() }} Testing-as-a-service<br>
+          {{ times() }} Custom SLA<br>
+          {{ times() }} On-Prem Deployment<br>
+          {{ times() }} VPC Deployment<br>
+        </div>
+        <div class="quota">
+          <span class="quantity">10,000 interactions</span> per month<br>
+          <span class="quantity">3 users</span> per account.
+        </div>
+        <div class="support">
+          Includes 10 hours of setup help and support, as well as a dedicated Discord channel.
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col enterprise tier">
+      <div class="flex flex-col rounded-t-md header">
+        <div><span class="font-bold">Custom</span><br>Enterprise</div>
+      </div>
+      <div class="flex flex-col body gradient-medium-to-blue">
+        <div class="price"><span class="amount">Contact Us</span><span class="price unit"></span></div>
+        <div class="description">
+          Custom-tailored plans to meet specific usage, deployment and security requirements.
+        </div>
+        <div class="cta"><button class="button cursor-pointer" onclick="window.location.href = '/contact/?type=quote-enterprise'">Contact Sales</button></div>
+        <div class="features">
+          {{ checkwhite() }} Functional testing<br>
+          {{ checkwhite() }} Continuous monitoring<br>
+          {{ checkwhite() }} AI Explorer<br>
+          {{ checkwhite() }} <span class="channels popup trigger">All Channels</span><br>
+          {{ checkwhite() }} Enterprise Integrations<br>
+          {{ checkwhite() }} Model Testing<br>
+          {{ checkwhite() }} Dedicated Support Channel<br>
+          {{ checkwhite() }} Quarterly Tuneups<br>
+          {{ checkwhite() }} Enterprise SSO<br>
+          {{ checkwhite() }} Testing-as-a-service<br>
+          {{ checkwhite() }} Custom SLA<br>
+          {{ checkwhite() }} On-Prem Deployment<br>
+          {{ checkwhite() }} VPC Deployment<br>
+        </div>
+        <div class="quota">
+          <span class="quantity">Unlimited interactions</span> per month<br>
+          <span class="quantity">Unlimited users</span> per account.
+        </div>
+        <div class="support">
+          Includes custom support SLAs and deployment to private cloud or on-prem as needed.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col mt-10 section section-packages max-md:mt-0">
+    <div class="section-title text-white">Additional options and packages</div>
+    <div class="mx-auto mt-10 text-white"><img src="/static/image/dash-white-short.svg" /></div>
+    <div class="grid grid-cols-2 mt-15 mx-auto packages space-x-10 max-md:grid-cols-1 max-md:space-x-0">
+      <div class="flex flex-col load-testing tier h-full">
+        <div class="flex flex-col header">
+          <span class="font-bold">Load</span> Testing
+        </div>
+        <div class="flex flex-col body h-full">
+          <div class="price"><span class="amount">Contact Us</span></div>
+          <div class="features">
+            <div>Measure how many calls, chats, and emails your system can handle.</div>
+            <div>Including simulated contact center agents to handle incoming and outgoing calls and messages.</div>
+            <div>Budget-friendly approach - we consult with you to ensure maximum ROI for your load testing dollar.</div>
+          </div>
+          <div class="cta mb-0 mt-auto"><button class="button-inverted cursor-pointer" onclick="window.location.href = '/contact/?type=quote-load'">Contact Sales</button></div>
+        </div>
+       
+      </div>
+      <div class="flex flex-col load-testing tier">
+        <div class="flex flex-col header">
+          <span class="font-bold">Professional</span> Services
+        </div>
+        <div class="flex flex-col body">
+          <div class="price"><span class="amount">Contact Us</span></div>
+          <div class="features">
+            <div>We can assist with a variety of Conversational AI testing, including:</div>
+            <div class="ml-2"><ol class="text-left">
+              <li>Test Architecture and Design</li>
+              <li>Test Implementation</li>
+              <li>DevOps Design and Implementation</li>
+            </ol></div>
+            <div>Our goal is the success of our customers, and we leverage our professional services group to help ensure this.</div>
+          </div>
+          <div class="cta"><button class="button-inverted cursor-pointer" onclick="window.location.href = '/contact/?type=quote-ps'">Contact Sales</button></div>
+        </div>
+       
+      </div>
+    </div>
+  </div>
+</div>
+

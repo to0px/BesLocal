@@ -1,0 +1,87 @@
+<script type="module">
+  import API from '/static/js/api.js'
+  import helper from '/static/js/helper.js'
+  import Tracker from '/static/js/tracker.js'
+  
+  document.getElementById('dialog-newsletter-submit').addEventListener('click', (e) => submitNewsletter(e))
+  function submitNewsletter (e) {
+    e.stopPropagation()
+    // Hide the little CTA popup
+    document.getElementById('newsletter').style.setProperty('display', 'none')
+    const email = document.getElementById('dialog-newsletter-email').value
+    API.createLead({
+      email: email,
+      request: 'NEWSLETTER'
+    }).then(() => {
+      document.getElementById('dialog-newsletter-email').value = ''
+    })
+    
+    window.DialogAlert.show('Newsletter Subscribed', 'You have been added to our newsletter. Thank you for your interest in Bespoken AI!')
+  }
+
+  Tracker.waitForInitialized().then(async () => {
+    // Only show the popup on blog pages
+    console.info('window: ' + window.location.href)
+    if (!window.location.href.includes('/blog') || window.location.href.endsWith('/blog/')) {
+      return
+    }
+    const lastShown = localStorage.getItem("newsletterCTALastShown")
+    // Only show ever hour
+    const expiration = 60 * 60 * 1000
+    //const expiration = 1 * 1000
+    
+    console.info('time since last shown: ' + (new Date().getTime() - lastShown) / 1000)
+    // If a certain amount of time has passed, show again
+    const timeHasPassed = lastShown === undefined || (new Date().getTime() - lastShown) > expiration
+
+    // If the user is subscribed or unsubscribed, don't show
+    const userInfo = await API.userInfo()
+    const noStatus = userInfo.newsletter === undefined
+    
+    if (timeHasPassed && noStatus) {
+      console.info('show newsletter: ' + screen.width)
+      await helper.sleep(1000)
+      const newsletter = document.getElementById('newsletter')
+      newsletter.style.setProperty('display', 'flex')
+      newsletter.style.setProperty('position', 'fixed')
+      newsletter.style.setProperty('top', '60vh')
+      newsletter.style.setProperty('visibility', 'visible')
+
+      if (window.matchMedia('(max-width: 48rem)').matches) {
+        console.info('small screen!!!!')
+        newsletter.style.setProperty('left', '10vw')
+        //newsletter.style.setProperty('margin-right', 'auto')
+        newsletter.style.setProperty('width', '80vw')
+        newsletter.style.setProperty('height', '10vh')
+      } else {
+        newsletter.style.setProperty('right', '3vw')
+        newsletter.style.setProperty('height', '10vh')
+        //newsletter.style.setProperty('width', '30vw')
+        
+      }
+      
+
+      localStorage.setItem("newsletterCTALastShown", new Date().getTime())
+    }
+
+  })
+  
+  
+  window.hideNewsletterCTA = () => {
+    const newsletter = document.getElementById('newsletter')
+    newsletter.style.setProperty('display', 'none')
+  }
+</script>
+
+<div class="flex flex-col hidden z-1000" id="newsletter">
+  <div class="bg-white border-2 border-[#6C23EB] flex flex-col rounded-[20px] w-full">
+    <div class="cursor-pointer ml-auto mr-2 mt-2 w-[20px]" onclick="hideNewsletterCTA()">
+      {% include "../static/image/icon-times-circle-thin.svg" %}
+    </div>
+    <div class="flex flex-col px-10 mb-5">
+      <div class="font-bold mb-3 text text-lg">Join our newsletter</div>
+      <div class=""><input class="px-2 py-2 w-[20vw] text text-sm max-md:w-full" id="dialog-newsletter-email" type="text" placeholder="Your email address" style="border-radius: 5px;border-width: 1px;"/></div>
+      <div class="button-purple cursor-pointer mt-4" id="dialog-newsletter-submit">SUBSCRIBE</div>
+    </div>
+  </div>
+</div>

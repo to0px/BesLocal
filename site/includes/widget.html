@@ -1,0 +1,71 @@
+{% macro card(title, description, iconURL) %}
+  <div class="bg-white flex flex-col p-10 rounded-3xl space-y-7 max-md:space-y-3">
+    <img src="{{ iconURL }}" style="max-width: 40px" alt="{{ description }}">
+    <div class="card-title" style="line-height: 28px; max-height: 40px; min-height: 40px">{{ title }}</div>
+    <div class="text-normal">{{ description }}</div>
+  </div>
+{% endmacro %}
+
+{% macro sectionArchitecture(title, imageURL) %}
+<div class="section-title pt-[4vh] text-white" style="background-color: var(--primary-color-dark)">{{ title }}</div>
+<div class="section platform" style="background-color: var(--primary-color-dark)">
+  <img class="mx-auto w-[70vw]" src="{{ imageURL }}" alt="{{ title }}" />
+</div>
+{% endmacro %}
+
+{% macro sectionVideo(id, title, subTitle, url) %}
+<div class="gradient-circle-to-white pb-[10vh] mx-auto w-full max-md:pb-[5vh] 3xl:pb-[5vh]">
+  <div class="mt-[5vh] section-title text text-white">{{ title }}</div>
+  <div class="mb-[4vh] mt-[1vh] text-[22px] text-center text text-white">{{ subTitle }}</div>
+  <div class="video-container w-[60vw] max-md:w-[90vw] 3xl:w-[45vw]">
+    {{ video(id, name, url) }}
+  </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro video(id, title, url) %}
+<video controls id="{{ id }}" autoplay muted>
+  <source src="{{ url }}" />
+</video>
+
+<script>
+  const videoElement = document.getElementById('{{ id }}')
+  videoElement.addEventListener('playing', (e) => {
+    captureVideoEvent('video_playing', e)
+  })
+
+  videoElement.addEventListener('progress', (e) => {
+    captureVideoEvent('video_progress', e)
+  })
+
+  videoElement.addEventListener('pause', (e) => {
+    captureVideoEvent('video_pause', e)
+  })
+
+  videoElement.addEventListener('ended', (e) => {
+    captureVideoEvent('video_ended', e)
+  })
+
+  videoElement.addEventListener('seeked', (e) => {
+    captureVideoEvent('video_seeked', e)
+  })
+
+  videoElement.addEventListener('ratechange', (e) => {
+    captureVideoEvent('video_ratechange', e)
+  })
+
+  videoElement.addEventListener('volumechange', (e) => {
+    captureVideoEvent('video_volumechange', e)
+  })
+
+  function captureVideoEvent (name, e) {
+    window.Tracker.capture(name, {
+      currentTime: videoElement.currentTime,
+      id: '{{ id }}',
+      name: '{{ name }}'
+    })
+  }
+</script>
+{% endmacro %}
+

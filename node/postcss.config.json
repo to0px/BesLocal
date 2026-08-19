@@ -1,0 +1,13 @@
+{
+  "@tailwindcss/postcss": {},
+  "use": ["@tailwindcss/postcss"],
+  "input": "../site/static/css/main.css",
+  "output": "output.css",
+  "local-plugins": true,
+  "autoprefixer": {
+      "browsers": "> 5%"
+  },
+  "postcss-cachify": {
+      "baseUrl": "/res"
+  }
+}

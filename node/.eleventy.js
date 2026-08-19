@@ -1,0 +1,10 @@
+const EleventyManager = require('./src/lib/eleventy-manager')
+
+module.exports = function (eleventyConfig) {
+  const manager = new EleventyManager()
+
+
+  const result = manager.initialize(eleventyConfig)
+
+  return result
+}

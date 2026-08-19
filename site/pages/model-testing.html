@@ -1,0 +1,171 @@
+---
+title: Model Testing
+centered: true
+date: 2025-03-04
+layout: layout
+permalink: /model-testing/
+author: John Kelvie
+---
+{% import "./includes/widget.html" as widget %}
+<div class="flex flex-col">
+  <div class="page-margin grid grid-cols-2 h-full mt-10 space-x-2 max-md:grid-cols-1">
+    <div class="flex flex-col">
+      <div class="title" style="text-align:left">Validation & Testing for ASR, LLM, and NLU models</div>
+      <div class="text-normal" style="text-align: left">Bespoken is a leading provider of LLM testing solutions. We help companies integrate LLM-based chat and voice bots and ensure that their applications are accurate, functional, and safe at every stage, from development to deployment. With Bespoken, you can achieve peace of mind, knowing that your LLMs are reliable, delivering correct information, and safeguarding your customers from misleading or harmful responses. Partner with us today and unlock the full potential of LLMs while mitigating risks.</div>
+    </div>
+    <div class="flex flex-col grow-0 shrink-1 space-y-10 max-md:mt-10">
+      <div class="flex flex-row flex-wrap justify-around space-x-4 space-y-3 logos max-md:space-x-0 max-md:space-y-10">
+        <img src="/static/image/logo-anthropic.png" />
+        <img src="/static/image/logo-aws.png" />
+        <img src="/static/image/logo-deepgram.png" />
+        <img src="/static/image/logo-gemini.png" />
+        <img src="/static/image/logo-ibm.png" />
+        <img src="/static/image/logo-openai.png" />   
+      </div>
+      <img class="max-h-[20vh]" style="object-fit: contain;" src="/static/image/robollama-running-2.png">
+    </div>
+  </div>
+  
+  <div class="flex flex-col gradient-long mt-10 pt-10 pb-20" >
+    <div class="flex flex-col page-margin" >
+      <div class="section-title text-white">Generate Test Cases Automatically</div>
+      <div class="mt-10 mx-5" id="model-architecture"></div>
+    </div>
+  </div>
+  <div class="flex flex-col page-margin mt-6" >
+    <div class="section-title">Model Validation Pipeline</div>
+    <div class="mt-15" id="validationDiagram" ></div>
+    <div class="mt-5 text-normal validationPipeline">
+      Bespoken employs a meticulous LLM validation pipeline consisting of four key stages. This rigorous process ensures the accuracy, functionality, and safety of your LLM implementation:
+
+      <ol>
+        <li><span class="font-bold">Entity-based validation:</span> This step ensures that your LLM is able to correctly identify and respond to entities, such as people, places, and things.</li>
+        <li><span class="font-bold">Rules-based validation:</span> This step ensures that your LLM is able to follow the rules that you have defined for it correctly.</li>
+        <li><span class="font-bold">LLM-based validation:</span> This step uses an LLM to test your LLM. This allows us to use the power of large language models to identify and flag potential problems.</li>
+        <li><span class="font-bold">Manual validation:</span> This step is performed by a human reviewer to ensure that all of the tests have been passed and that there are no additional problems.</li>
+      </ol>
+        
+    </div>
+  </div>
+  <div class="gradient-long mt-10 pt-10 pb-20" >
+    <div class="flex flex-col page-margin mt-6" >
+      <div class="section-title text-white">Bespoken: Auditing And Validation For LLMs</div>
+      <div class="grid grid-cols-2 gap-6 justify-between mt-10 max-md:grid-cols-1">
+        {{ widget.card('Match power with power',
+          'Bespoken uses our LLM to test your LLM. We utilize the power of large language models to repeatedly query and verify your application while it is in development and after deployment.', 
+          '/static/image/icon-circuit.png') }}
+        {{ widget.card('Ensure your knowledge base has not been corrupted',
+        'The many parameters used to train an LLM make it possible that your knowledge base has information that properly represents your brand. Bespoken will run tests for known customer questions to understand how your LLM responds.', 
+        '/static/image/icon-chat.png') }}
+        {{ widget.card('Identify and flag hallucinations',
+        'LLMs can create hallucinations (responses that are incorrect) that provide your customers with inaccurate or misleading information. Bespoken will identify and provide alerts when your LLM makesa hallucination.', 
+        '/static/image/icon-brain.png') }}
+        {{ widget.card('Achieve peace of mind',
+        'LLMs are an exciting technology development that can help improve your company’s customer service, but they pose a risk. Bespoken testing can help harness the power of LLMs while still providing peace of mind.', 
+        '/static/image/icon-sun.png') }}
+      </div>
+    </div>
+  </div>
+   <!-- CTA -->
+   <div class="gradient-short page-cta section-padding-top section-padding-bottom">
+    <div class="section-title">Ready to unleash your GENERATIVE AI SUPERPOWERS?</div>
+    <div class="section-dash"><img src="/static/image/dash-white-short.svg" /></div>
+    <div class="cta-box bg-white">
+      <div class="cta-description">
+        Tell us about your model testing needs
+        and <span class="text-gradient">learn more about our offering & </span>
+        <span class="text-gradient">get a demo NOW!</span>
+      </div>
+      <div class="cta-button">
+        <button class="button-inverted-medium"><a href='/contact/?type=MODEL_TESTING_DEMO'>Get A Demo</a></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .logos img {
+    max-height: 10vh;
+    max-width: 10vw;
+    object-fit: contain;
+  }
+
+  .validationPipeline li { 
+    list-style-type: decimal;
+    margin-left: 3vw;
+    margin-bottom: 2vh;
+  }
+
+  .validationPipeline ol {
+    margin-top: 2vh;
+  }    
+
+
+  @media (width <= 48rem) {
+    .card-title {
+      min-height: unset !important;
+      max-height: unset !important;
+    }
+
+    .logos img {
+      max-width: 40vw;
+    }
+  }
+
+</style>
+
+<script type="module">
+  import Diagram from '/static/js/diagram.js'
+  // JPK - For reasons I do not understand, the diagram does not render correctly since adding the image cache
+  // To workaround this, we add a brief timeout before drawing the diagram, which seems to fix the issue :-)
+  setTimeout(() => {
+    const diagram = new Diagram({
+      columns: 4,
+      inverted: true,
+      parentSelector: 'model-architecture'
+    })
+    const manualTestCases = diagram.box({ title: 'Manual Test Cases', width: 200 })
+    const aiCoverage = diagram.box({ title: 'AI-Based Coverage', width: 200 })
+    const syntheticTests = diagram.box({ title: 'Synthetic Tests', width: 200 })
+    const crowdSourcedTests = diagram.box({ title: 'Crowd-Sourced Tests', width: 200 })
+    diagram.spacer({ height: '5vh'})
+    // const diagram2 = new Diagram({
+    //   columns: 4,
+    //   inverted: true,
+    //   parentSelector: 'model-architecture-2'
+    // })
+    diagram.text({ colSpan: 2, text: 'Managed By Model Provider' })
+    diagram.text({ text: 'Managed By Developer' })
+    diagram.text({ text: 'Managed By End-Customer' })
+
+    const training = diagram.box({ color: '#00B998', height: '20vh', iconURL: '/static/image/diagram-training.png', title: 'Training' })
+    const testing = diagram.box({ color: '#00B998', height: '20vh', iconURL: '/static/image/diagram-testing.png', title: 'Testing' })
+    const uat = diagram.box({ height: "20vh", iconURL: '/static/image/diagram-uat.png', title: 'UAT' })
+    const monitor = diagram.box({ height: '20vh', iconURL: '/static/image/diagram-monitor.png', title: 'Monitor' })
+
+    diagram.connect(manualTestCases, aiCoverage)
+    diagram.connect(aiCoverage, syntheticTests)
+    diagram.connect(syntheticTests, crowdSourcedTests)
+    
+    diagram.connect(training, uat, { position: 'BOTTOM' })
+    diagram.connect(training, monitor, { position: 'BOTTOM' })
+    // const aiCoverage = diagram.box({ height: 100, title: 'AI Based Coverage', width: 200 })
+    // const syntheticTests = diagram.box({ height: 100, title: 'Synthentic Tests', width: 200 })
+    // const crowdSourcedTests = diagram.box({ height: 100, title: 'Crowd-Sourced Tests', width: 200 })
+
+    const validationDiagram = new Diagram({
+      backgroundColor: '#EFE6FF',
+      color: 'black',
+      columns: 4,
+      parentSelector: 'validationDiagram'
+    })
+    const entityBox = validationDiagram.box({ title: 'Entity-Based Validation' })
+    const rulesBox = validationDiagram.box({ title: 'Rules-Based Validation' })
+    const llmBox = validationDiagram.box({ title: 'LLM-Based Validation' })
+    const manualBox = validationDiagram.box({ title: 'Manual Validation' })
+    validationDiagram.connect(entityBox, rulesBox)
+    validationDiagram.connect(rulesBox, llmBox)
+    validationDiagram.connect(llmBox, manualBox)
+  }, 1)
+  
+</script>

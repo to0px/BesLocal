@@ -1,0 +1,24 @@
+{
+  "ava": {
+    "failWithoutAssertions": true,
+    "files": [
+      "src/test/**/*.test.js"
+    ]
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.6",
+    "@tailwindcss/typography": "^0.3.1",
+    "postcss": "^8.3.11",
+    "postcss-cli": "^8.3.1",
+    "tailwindcss": "^4.0.6"
+  },
+  "engines": {
+    "node.bak": ">=16.15.0 <17.0.0"
+  },
+  "scripts": {
+    "build": "pnpm install && pnpm run css",
+    "css": "postcss ../site/static/css/main.css --use @tailwindcss/postcss -o ../site/static/css/output.css",
+    "start": "echo 'Starting site'"
+  },
+  "version": "0.4.0"
+}

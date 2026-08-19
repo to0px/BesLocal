@@ -1,0 +1,130 @@
+---
+title: About
+centered: true
+date: 2025-03-04
+layout: layout
+permalink: /about/
+author: John Kelvie
+---
+
+<style>
+  .about-gradient {
+    /* background: linear-gradient(180deg, var(--primary-color-dark) 0%, #8000FF 65%, #FFFFFF 100%); */
+    background:linear-gradient(190deg, var(--primary-color-dark) 0%, var(--primary-color-dark) 25%,var(--primary-color-blue) 100%),
+      linear-gradient(170deg, var(--primary-color-dark) 0%, var(--primary-color-dark) 25%, var(--primary-color-medium) 100%);
+
+    background-blend-mode: lighten;
+  }
+
+  .job-title {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .name {
+    font-weight: 400;
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    margin-top: 1vh;
+  }
+
+  .company-description p {
+    font-size: 20px;
+    line-height: 200%;
+    margin-bottom: 5vh;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 50vw;
+
+  }
+
+  .photo {
+    margin-left: auto;
+    margin-right: auto;
+    width: 20vw;
+  }
+
+  .photo img {
+    /* background-color: #353336; */
+    background-color: #323033;
+    border-color: white;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 10vw;
+    margin-left: auto;
+    margin-right: auto;
+    width: 20vw;
+  }
+
+  .team {
+    text-align: center;
+  }
+
+  @media (width <= 48rem) {
+    .company-description {
+      font-weight: 300;
+      font-size: 24px;
+      margin-left: 3vw;
+      margin-right: 3vw;
+    }
+
+    .company-description p {
+      margin-bottom: 3vh;
+      width: 70vw;
+    }
+
+    .photo {
+      width: 70vw;
+    }
+
+    .photo img {
+      border-radius: 50%;
+    
+      width: 100%;
+    }
+
+    .team > div {
+      margin-bottom: 5vh;
+      width: 100%
+    }
+  }
+
+  @media (width >= 120rem) {
+    .photo img {
+      width: 10vw;
+    }
+  }
+</style>
+<div class="about-gradient text-white">
+<div class="flex flex-col page-margin">
+  <div class="mt-10 title">Our Leadership</div>
+  <div class="flex flex-row mt-8 mx-auto space-x-10 team max-md:flex-wrap max-md:space-x-0">
+    <div class="flex flex-col">
+      <div class="photo"><img src="/static/image/photo-john-kelvie.jpg" alt="Photo of John Kelvie"/></div>
+      <div class="name">John Kelvie</div>
+      <div class="job-title">CEO & Co-founder</div>
+    </div>
+    <div class="flex flex-col">
+      <div class="photo"><img src="/static/image/photo-diego-valdivia.jpg" alt="Photo of Diego Valdvia" /></div>
+      <div class="name">Diego Valdivia</div>
+      <div class="job-title">Head of Product</div>
+    </div>
+    <div class="flex flex-col">
+      <div class="photo"><img src="/static/image/photo-diego-sandoval-nobg.png" alt="Photo of Diego Sandoval"/></div>
+      <div class="name">Diego Sandoval</div>
+      <div class="job-title">Head of Business Development</div>
+    </div>
+  </div>
+</div>
+<div class="company mb-32 mt-16 pb-10 max-md:mt-4 max-md:pb-10">
+  <div class="title text-white">Our Company</div>
+  <div class="company-description font-normal leading-[170%] mt-5 text-center text-normal text-white text-xl">
+    <p>Bespoken was founded in 2017 to help companies deliver exceptional conversational experiences.</p>
+    <p>Since then, we have worked closely with organizations big and small to help them automate quality.</p>
+    <p>We believe automation is always essential to delivering great software, and now in the age of AI, it is even more true.</p>
+    <p>We are a hyper-focused team that cares about our customers and our software deeply, 
+    and aims to build a high-quality business with integrity, longevity and kindness.</p>
+  </div>
+</div>
+</div>

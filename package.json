@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "build": "pnpm run build:web && pnpm run build:node",
+    "build:node": "cd node && pnpm build",
+    "build:web": "cd site && pnpm build",
+    "start": "pnpm run start:web && pnpm run start:node",
+    "start:node": "cd node && pnpm start",
+    "start:web": "cd site && pnpm start"
+  },
+  "version": "0.8.0",
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^1.71.2"
+  }
+}

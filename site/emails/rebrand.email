@@ -1,0 +1,108 @@
+-----
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{ 
+  "fromEmail": "jpk@bespoken.ai",
+  "fromName": "John Kelvie @ Bespoken AI",
+  "headline": "Introducing The New Bespoken AI",
+  "subject": "Introducing The New Bespoken AI"
+}
+-----
+Content-Disposition: form-data; name="html"
+Content-Type: text/html
+
+<div class="blog" style="font-family: Poppins, Verdana;font-size: 14px;">
+  <link rel="noopener" target="_blank" href='http://fonts.googleapis.com/css?family=Poppins' rel='stylesheet' type='text/css'>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td style="text-align: center;">
+          <a href="https://bespoken.ai"><img src="https://bespoken.ai/static/image/blog-announcing-bespoken-ai-email.png" width="480"/></a>
+        </td>
+    </tr>
+  </table>
+  <div class="blog-content">
+    <p style="font-size: 16px;font-weight: bold;margin-bottom: 0px;">Welcome To The New Bespoken 🚀</p>
+    <p style="margin-top: 0px;">We are excited to announce the release of the new <a href='https://bespoken.ai'>Bespoken AI</a> website!</p>
+    <p>The new design is sleek, modern and responsive - we are excited to share this with our customers and partners.</p>
+    <p>But the changes we have made are more than skin deep. We have also:</p>
+    <ul>
+      <li>Rebranded from Bespoken to Bespoken AI</li>
+      <li><a href="https://bespoken.ai/blog/dashboard-2.0/">Released a re-designed Dashboard with tons of new features</a></li>
+      <li><a href="https://bespoken.ai/exploratory-testing/">Released our AI-driven Exploratory Testing tool in Beta</a></li>
+    </ul>
+    <p style="font-size: 16px;font-weight: bold;margin-bottom: 0px;">Why Bespoken AI?</p>
+    <p style="margin-top: 0px;">And why now? Well, AI, especially Generative AI, is top of mind for our customers.</p>
+    <p>
+      But we hope we won't be accused of being a Johnny-Come-Lately. 
+      We have been helping customers optimize AI-driven conversational experiences since we launched in 2017.
+    </p>
+    <p>
+      As we have progressed, we have expanded our offering to include other essential aspects of quality assurance such as functional testing, load testing and monitoring. 
+      We believe all these pieces together are essential for delivering great customer experiences.
+    </p>
+
+    <p>And in 2025, there is no longer a clear line between AI and conventional CX - the two are blending together, and hybrid deployments are becoming the norm.</p>
+    <p>
+      So we think it's a great time to refresh our branding to emphasize that this has always been part of who we are, 
+      and that we are ready and eager to assist our new and existing partners with this next generation of CX challenges and opportunities.
+    </p>
+    <p>
+      <i>Yours In CX Excellence,</i><br>
+      John Kelvie<br>
+      CEO and Co-Founder
+    </p>
+  </div>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size: 12px; margin-top: 20px">
+    <tr>
+        <td style="text-align: center;">
+          @ Bespoken Holdings, Inc. 2025
+        </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">
+        <a href="https://bespoken.ai/blog/introducing-bespoken-ai/">View On Web</a>
+      </td>
+  </tr>
+    <tr>
+        <td style="text-align: center;text-decoration: none;">
+          <a href="https://bespoken.ai/unsubscribe?id=EMAIL_BASE_64">Unsubscribe</a>
+        </td>
+    </tr>
+  </table>
+</div>
+-----
+Content-Disposition: form-data; name="text"
+Content-Type: text/plain
+
+We are excited to announce the release of the new Bespoken AI website: https://bespoken.ai!
+
+The new design is sleek, modern and responsive - we are excited to share this with our customers and partners.
+
+But the changes we have made are more than skin deep. We have also:
+* Rebranded from Bespoken to Bespoken AI  
+* Released a re-designed Dashboard with tons of new features: https://bespoken.ai/blog/dashboard-2.0/  
+* Released our AI-driven Exploratory Testing tool in Beta: https://bespoken.ai/blog/exploratory-testing  
+
+
+Why Bespoken AI? And why now? Well, AI, especially Generative AI, is top of mind for people nowadays.
+
+But we hope we won't be accused of being a Johnny-Come-Lately. We have been helping customers optimize AI-driven conversational experiences since we launched in 2017.
+
+As we have progressed, we have expanded our offering to include other essential aspects of quality assurance such as functional testing, load testing and monitoring. 
+We believe all these pieces together are essential for delivering great customer experiences.
+
+And in 2025, there is no longer a clear line between AI and conventional CX - the two are blending together, and hybrid deployments are becoming the norm. 
+
+So we think it's a great time to refresh our branding to emphasize that this has always been part of who we are, 
+and that we are ready and eager to assist our new and existing partners with this next generation of CX challenges and opportunities.
+
+Yours In CX Excellence,
+John Kelvie
+CEO and Co-Founder
+
+
+@ Bespoken Holdings, Inc. 2025
+
+View On The Web: https://bespoken.ai/blog/introducing-bespoken-ai/  
+Unsubscribe: https://bespoken.ai/unsubscribe?id=EMAIL_BASE_64

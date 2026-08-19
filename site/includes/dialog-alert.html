@@ -1,0 +1,50 @@
+<style>
+  .alert {
+    border-color: var(--primary-color-medium);
+    box-shadow: 5px 5px  var(--primary-color-medium);
+    border-radius: 15px;
+    border-width: 2px;
+    padding: 25px;
+  }
+</style>
+<div class="alert bg-white flex flex-col hidden mx-auto w-[500px] z-1000" id="dialog-alert" >
+  <div id="dialog-alert-title" class="title" style="font-weight: 300px; font-size: 24px;line-height: 125%;">
+    Your Message Has Been Received!
+  </div>
+  <div id="dialog-alert-message" class="text-lg mt-5 text-center">
+    Thank you for contacting us! We will be in touch with you shortly.<br><br>
+    In the meantime, please feel free to explore our website to learn more about our software and services.<br><br>
+    We look forward to talking with you soon!<br><br>
+    Sincerely,<br>
+    The Bespoken Team
+  </div>
+  <div class="mx-auto mt-5">
+    <button class="button-primary-medium cursor-pointer mx-auto" onclick="window.DialogAlert.hide()">Continue</button>
+  </div>
+</div>
+
+<script type="module">
+  import Dialog from '/static/js/dialog.js'
+
+  class DialogAlert extends Dialog {
+    constructor () {
+      super('dialog-alert')
+    }
+
+    show (title, message) {
+      // const dialog = document.getElementById('dialog')
+      const dialogTitle = /** @type {HTMLElement} */ (document.getElementById('dialog-alert-title'))
+      const dialogMessage = /** @type {HTMLElement} */ (document.getElementById('dialog-alert-message'))
+      if (title) {
+        dialogTitle.innerText = title
+      }
+
+      if (message) {
+        dialogMessage.innerHTML = message
+      }
+      super.show()
+    }
+  }
+
+  window.DialogAlert = new DialogAlert()
+</script>

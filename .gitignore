@@ -1,0 +1,30 @@
+_site/
+_tmp/
+.DS_Store
+node_modules/
+.vscode/
+_site/
+_styles/
+*git/
+package-lock.json
+credentials.json
+token.json
+google-credentials.json
+oauth.json
+# 11ty builds
+.11ty-build-*
+
+#node/data/cache/articles.json
+.env.local
+.env.keys
+.env.local.bak
+#node/data/cache
+
+out.log
+# Logs
+*.log
+
+# Local credentials
+node/.env
+node/conf/.env
+node/conf/oauth-*.json

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "module": "Node16",
+    "moduleResolution": "node16",
+    "noEmit": true,
+    "paths": {
+      "events": ["./node_modules/@types/node/events.d.ts"],
+      "url": ["./node_modules/@types/node/url.d.ts"]
+    },
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "target": "es2021",
+    "typeRoots": ["types", "node_modules/@types"]
+  },
+  "paths": {
+    "@bespoken-api/*": ["packages/*"]
+  },
+}

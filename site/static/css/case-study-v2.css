@@ -1,0 +1,113 @@
+
+  .case-study-v2 {
+    /* background: linear-gradient(180deg, var(--primary-color-dark) 0%, var(--primary-color-medium) 70%, var(--primary-color-blue) 100%);   */
+    
+    color: black;
+    display: flex;
+    flex-direction: column;
+    font-family: Open Sans;
+    font-size: 21px;
+    font-weight: 500;
+    /* margin-bottom: 5vh; */
+    /* margin-left: var(--margin-x);
+    margin-right: var(--margin-x); */
+    margin-top: 3vh;
+    overflow: hidden;
+    /* padding: 3vh; */
+  }
+
+  .case-study-v2 .cta {
+    background: 
+      linear-gradient(0deg, #281e55 0%),
+      linear-gradient(0deg, transparent 0%, #8000FF80 66%, #FFFFFF 100%);
+    background-blend-mode: lighten;
+  }
+
+  .case-study-v2 .section {
+    padding-bottom: 5vh;
+    padding-left: 15vw;
+    padding-right: 15vw;
+    
+    padding-top: 5vh;
+  }
+
+  .case-study-v2 .section-odd {
+    background-color: white;
+  }
+
+  .case-study-v2 .section-even {
+    background-color: #eff0f2f5;
+  }
+
+  .case-study-v2 .section-title {
+    font-weight: bold;
+    margin-bottom: 2vh;
+    text-align: left;
+  }
+
+  .case-study-v2 .result {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .case-study-v2 .result .result-amount {
+    background-image: linear-gradient(90deg, #8c4fff 0%, #3ed4ff 100%);
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+    font-size: 48px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .case-study-v2 .result .result-amount span {
+    background-image: linear-gradient(90deg, #8c4fff 0%, #3ed4ff 100%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .case-study-v2 .result .result-description {
+    font-weight: normal;
+    font-size: 24px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    text-wrap: wrap;
+    width: 20vw;
+  }
+
+
+  @media (width <= 48rem) {
+    .case-study-v2 .result .result-amount {
+      margin-top: 48px;
+    }
+    .case-study-v2 .result .result-description {
+      width: unset;
+    }
+  }
+
+  @media (width >= 120rem) {
+    .case-study-v2 .section {
+      padding-left: var(--margin-x-big);
+      padding-right: var(--margin-x-big)
+    }
+
+    .customer .logo, .summary .application {
+      height: 10vh;
+      /* margin-bottom: 1vh; */
+    }
+
+    .hero .customer, .hero .summary {
+      padding-bottom: 2vh;
+      padding-top: 2vh;
+    }
+
+    .outcome .card {
+      width: unset;
+    }
+  
+    .testimonial .quote {
+      width: unset;
+    }
+  }

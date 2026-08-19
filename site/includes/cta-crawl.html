@@ -1,0 +1,92 @@
+<style>
+  #error {
+    border-color:  rgb(230, 13, 60);;
+    /* border-width: 2px; */
+    border-style: solid;
+    color: rgb(230, 13, 60);
+    display: none;
+    font-weight: bold;
+    padding: 2px;
+    /* text-transform: uppercase; */
+    /* margin-top: 5px; */
+  }
+</style>
+<script type="module">
+  const params = new URLSearchParams(document.location.search);
+  const requestType = params.get('type') || 'NOT_SET'
+  import API from '/static/js/api.js'
+  async function submitContact () {
+    clearErrors()
+    const email = document.getElementById('email').value
+    if (!validateRequired('name', 'Name')) return
+    if (!validateRequired('email', 'Email address')) return
+    if (!validateRequired('company', 'Company name')) return
+    if (!validateRequired('phone', 'Phone Number')) return
+
+    const response = await API.validateEmail(email)
+    if (response) {
+      showError('email', response)
+      return
+    }
+
+    API.createLead({
+      company: value('company'),
+      email: email,
+      name: value('name'),
+      phone: value('phone'),
+      request: 'CRAWL'
+    }).then(() => {
+      window.Dialog.show('Exploratory Test Submitted', 'The Exploratory Test will start shortly.<br><br>The results and analysis will be sent via email once completed.')
+    })
+  }
+  window.submitContact = submitContact
+
+  function clearErrors () {
+    document.getElementById('error').textContent = ''
+    document.getElementById('error').style.setProperty('display', 'none')
+  }
+
+  function showError(field, message) {
+    const fieldSection = document.getElementById('error')
+    fieldSection.style.setProperty('display', 'block')
+    fieldSection.textContent = message
+  }
+
+  function validateRequired (field, friendlyName) {
+    const value = document.getElementById(field).value
+    if (value.trim() === '') {
+      showError(field, `${friendlyName} is required`)
+      return false
+    }
+    return true
+  }
+
+  function value (field) {
+    return document.getElementById(field).value
+  }
+</script>
+
+<div class="gap-x-5 gap-y-2 grid grid-cols-2 mt-[2vh] mx-auto max-w-[50vw] p-8 rounded-3xl shadow-xl max-md:grid-cols-1 max-md:max-w-full" style="background-color: #FFFFFF">
+  <div class="col-span-2 font-bold !my-0 mx-auto text text-2xl text-center max-md:col-span-1" style="margin-top: 2vh;">Run an Exploratory Test now</div>
+  <div class="col-span-2 font-medium  mx-auto text-center text text-xl max-md:col-span-1" >Results in less than 24 hours</div>
+  <div class="col-span-2 max-md:col-span-1" id="error"></div>
+  <div class="flex flex-col">
+    <div class="label">Name</div>
+    <div class="input" ><input class="input" id="name" name="name" type="text"/></div>
+  </div>
+  <div class="email flex flex-col">
+    <div class="label">Business Email</div>
+    <div class="input" ><input class="input" id="email" name="email" type="text"/></div>
+  </div>
+  <div class="company flex flex-col">
+    <div class="label">Company</div>
+    <div class="input" ><input class="input" id="company" name="company" type="text"/></div>
+  </div>
+  <div class="phone flex flex-col">
+    <div class="label">Phone Number To Test</div>
+    <div class="input" ><input class="input" id="phone" name="phone" type="text"/></div>
+  </div>
+  <div class="col-span-2 mt-4 mx-auto max-md:col-span-1">
+    <button class="button-primary-medium cursor-pointer" onclick="window.submitContact()">Start Crawling</button>
+  </div>
+</div>

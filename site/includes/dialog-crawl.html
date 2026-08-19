@@ -1,0 +1,27 @@
+
+<!-- The popup -->
+<style>
+  .cta-popup {
+    border-color: var(--primary-color-medium);
+    box-shadow: 5px 5px  var(--primary-color-medium);
+    border-radius: 15px;
+    border-width: 2px;
+    padding: 20px;
+  }
+</style>
+
+<div class="bg-white cta-popup flex flex-col hidden mx-auto w-[500px] max-md:w-[95vw]" id="popup-crawl" style="z-index: 1000">
+  <div class="title" style="font-weight: 300px; font-size: 24px;line-height: 125%;" style="filter: none">
+    Enter Phone Number
+  </div>
+  <div class="text-lg mt-5 text-center">
+    <div class="form-error" id="dialog-crawl-error" ></div>
+    <div>What is the phone number you want to crawl?</div>
+    <div class="input mx-auto w-1/2 max-md:w-full"><input class="!py-1 text-center" id="dialog-crawl-number" placeholder="+12022517107" type="text" /></div>
+    <div class="mt-4">Where do we send the results?</div>
+    <div class="input mx-auto w-1/2 max-md:w-full"><input class="!py-1 text-center" id="dialog-crawl-email" placeholder="jpk@bespoken.ai" type="text" /></div>
+  </div>
+  <div class="mx-auto mt-5">
+    <button class="button-primary-medium cursor-pointer mx-auto" onclick="DialogCrawl.clicked('go')">Go</button>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<script type="module">
+  import API from '/static/js/api.js'
+  import Dialog from '/static/js/dialog.js'
+  import FormUtil from '/static/js/form-util.js'
+
+  const submit = async () => {
+    const formUtil = new FormUtil('dialog-crawl-error')
+    formUtil.clearErrors()
+    const email = document.getElementById('dialog-crawl-email').value
+    if (!formUtil.validateRequired('dialog-crawl-number', 'Phone Number')) return
+    if (!formUtil.validateRequired('dialog-crawl-email', 'Email address')) return
+    
+    const response = await API.validateEmail(email)
+    if (response) {
+      formUtil.showError('stripe-crawl-email', response)
+      return
+    }
+
+    API.createLead({
+      email: email,
+      phone: formUtil.value('dialog-crawl-number'),
+      request: 'CRAWL_CTA_STRIPE'
+    }).then(() => {
+      DialogCrawl.hide()
+      window.DialogAlert.show('Crawl Initiated', 
+        `Results will be ready in approximately one business day. 
+        Reach out to <a href="mailto:support@bespoken.ai">support@bespoken.ai</a> with any questions.<br><br>
+         They will be sent to the email address: ${email}.`)
+    })
+  }
+
+  const dialog = new Dialog('popup-crawl')
+    .onClose(() => {
+      submit()
+    })
+  window.DialogCrawl = dialog
+</script>
+
+<!-- The strip -->
+<div class="header-top-section bg-[#B9E7FF] flex flex-row w-full max-md:text-center max-md:px-4 max-md:py-4">
+  <div class="mx-auto my-auto">Crawl Your IVR Now - <b>No Cost</b> or <b>Commitments</b> - 
+    <a class="cursor-pointer text-underline" onclick="DialogCrawl.show(event)" style="text-decoration: underline">Click Here To Start</a>
+    
+  </div>
+</div>

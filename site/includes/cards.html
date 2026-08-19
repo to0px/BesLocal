@@ -1,0 +1,136 @@
+<style>
+  .cards {
+    column-gap: 5vw;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 35vh;
+    margin-right:35vh;
+    row-gap: 2vh;
+  }
+  
+  .card {
+    background-color: white;
+    border-color: var(--primary-color-medium);
+    border-radius: 3vh;
+    border-width: 1px;
+    border-style: solid;
+    /* box-shadow: 5px 5px  var(--primary-color-medium); */
+    display: grid;
+    grid-template-columns: 10% 90%;
+    /* flex-shrink: 0;
+    flex-grow: 0; */
+    /* height: 12vh; */
+    margin-left: auto;
+    margin-right: auto;
+      
+    padding-left: 1.5vw;
+    padding-right: 1.5vw;
+    width: 100%; 
+  }
+
+  .card-double {
+    grid-column: span 2 / span 2;
+  }
+
+  .card-icon {
+    margin-left: -0.2vw;
+    margin-top: 2.5vh;
+    width: 2vw;
+  }
+
+  .card-title {
+    margin-top: 2.2vh;
+  }
+
+  .card-description {
+    font-family: Open Sans;
+    font-size: 14pt;
+    font-weight: normal;
+    grid-column: span 2 / span 2;
+    line-height: 125%;
+    
+    margin-bottom: 2vh;
+    /* margin-left: 2.5vh; */
+    margin-top: 2.5vh;
+  }
+
+  .card-cta {
+    color: var(--primary-color-medium);
+    font-family: Poppins;
+    font-size: 14pt;
+    font-weight: 400;
+    grid-column: span 2 / span 2;
+    margin-bottom: 2vh;
+    margin-top: auto;
+    text-decoration: underline;
+  }
+
+  @media (width <= 48rem) {
+    .cards {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      margin-left: unset;
+      margin-right: unset;
+    }
+
+    .card {
+      padding-left: 5vw;
+      width: 75%;
+    }
+
+    .card-double {
+      grid-column: span 1 / span 1;
+    }
+    .card-icon {
+      width: 10vw;
+    }
+
+    .cards > div {
+      margin-top: 2vh;
+    }
+
+    .cards > div:first {
+      margin-top: 0vh;
+    }
+  }
+</style>
+
+<div class="cards max-md:w-full max-md:mx-auto 3xl:mx-[20vh]">
+  <div class="card">
+    <img class="card-icon" src="/static/image/card-brain.svg" />
+    <div class="card-title">Exploratory Testing</div>
+    <div class="card-description">Leverage AI to quickly explore existing systems, document flows, and generate test cases.</div>
+    <div class="card-cta"><a href='/exploratory-testing'>Learn More</a></div>
+  </div>
+
+  <div class="card">
+    <img class="card-icon" src="/static/image/icon-file-check.svg" />
+    <div class="card-title">Functional Testing</div>
+    <div class="card-description">Rapidly and easily create test cases to ensure system flows are working to specification.</div>
+    <div class="card-cta"><a href='/functional-testing'>Learn More</a></div>
+  </div>
+
+  <div class="card">
+    <img class="card-icon" src="/static/image/card-heartbeat.svg" />
+    <div class="card-title">Monitoring</div>
+    <div class="card-description">Ensure that your contact center applications are always available and be the first to know when they are not.</div>
+    <div class="card-cta"><a href='/monitoring'>Learn More</a></div>
+  </div>
+
+  <div class="card">
+    <img class="card-icon" src="/static/image/card-jackhammer.svg" />
+    <div class="card-title">Load Testing</div>
+    <div class="card-description">Guarantee that your system can handle the heaviest call volumes without missing a beat.</div>
+    
+    <div class="card-cta"><a href='/load-testing/'>Learn More</a></div>
+  </div>
+
+  <div class="card card-double" >
+    
+    <img class="card-icon" src="/static/image/card-shield-check.svg" />
+    <div class="card-title">Model/LLM Testing</div>
+    <div class="card-description">Launch new ASR/NLU/LLM-based systems with confidence, knowing they are highly accurate and free of bias and hallucination.</div>
+    
+    <div class="card-cta"><a href='/model-testing'>Learn More</a></div>
+
+  </div>
+</div> 

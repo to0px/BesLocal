@@ -1,0 +1,27 @@
+{
+  "authors": [
+    {
+      "company": "outriderUX",
+      "companyURL": "https://outriderux.com/",
+      "email": "inge@outriderux.com",
+      "name": "Inge De Bleecker",
+      "linkedIn": "https://www.linkedin.com/in/idebleecker/"
+    },
+    {
+      "company": "Bespoken",
+      "companyURL": "https://bespoken.io",
+      "email": "jpk@bespoken.io",
+      "name": "John Kelvie",
+      "linkedIn": "https://www.linkedin.com/in/john-kelvie/",
+      "twitter": "https://twitter.com/jpkbst"
+    },
+    {
+      "company": "OpenDialog",
+      "companyURL": "https://opendialog.ai",
+      "email": "maaike.coppens@opendialog.ai",
+      "name": "Maaike Coppens",
+      "linkedIn": "https://www.linkedin.com/in/maaikecoppens/",
+      "twitter": "https://twitter.com/maaikecxd"
+    }
+  ]
+}

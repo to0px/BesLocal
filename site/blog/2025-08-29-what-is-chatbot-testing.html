@@ -1,0 +1,38 @@
+---
+author: John Kelvie
+cardURL: /static/image/blog-chatbot-testing-card.png
+date: 2025-08-22
+layout: layout
+permalink: /blog/what-is-chatbot-testing/
+summary: Learn about chatbot testing and how it ensures an exceptional, consistent, always available customer experience.
+tags: blog
+title: What is Chatbot Testing?
+---
+<link rel="stylesheet" type="text/css" href="/static/css/docpress.css" />
+<div id="article-holder">
+  <div><img src="/static/image/blog-chatbot-testing-long.png" alt="What Is Chatbot Testing?" /></div>
+  <div id="article" class="chatbot" style="margin-top: 10px;">
+
+  </div>
+  
+</div>
+
+<div id="reloader" style="display: none;position: absolute; top: 10px; right: 10px;">
+  <button style="cursor: pointer;" onclick="window.loadArticle(true)">⎋</button>
+</div>
+<script type="module">
+  import Docpress from '/static/js/docpress.js'
+  const docpress = new Docpress()
+  function loadArticle (refresh = false) {
+    docpress.fetchArticle('chatbot-testing', refresh).then((s) => {
+      console.info('found: ' + s)
+      document.getElementById('article').innerHTML = s
+    })
+
+  }
+  if (window.location.href.includes('localhost')) {
+    document.getElementById('reloader').style.setProperty('display', 'block')
+  }
+  window.loadArticle = loadArticle
+  loadArticle()
+</script>

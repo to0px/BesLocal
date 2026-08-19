@@ -1,0 +1,99 @@
+<style>
+  #error {
+    border-color:  rgb(230, 13, 60);;
+    /* border-width: 2px; */
+    border-style: solid;
+    color: rgb(230, 13, 60);
+    display: none;
+    font-weight: bold;
+    padding: 2px;
+    /* text-transform: uppercase; */
+    /* margin-top: 5px; */
+  }
+</style>
+<script type="module">
+  const params = new URLSearchParams(document.location.search);
+  const requestType = params.get('type') || 'NOT_SET'
+  const pageTitle = document.title || 'Untitled'
+  const pagePath = window.location.pathname || ''
+  const leadSource = `Lead from ${pageTitle} (${pagePath})`
+  const requestSource = pagePath.includes('ivr-testing') ? 'ivr_testing' : 'cyara'
+  import API from '/static/js/api.js'
+  async function submitEmbeddedContact () {
+    clearErrors()
+    const email = document.getElementById('email').value
+    if (!validateRequired('name', 'Name')) return
+    if (!validateRequired('email', 'Business Email')) return
+    if (!validateRequired('company', 'Company name')) return
+
+    const response = await API.validateEmail(email)
+    if (response) {
+      showError('email', response)
+      return
+    }
+
+    API.createLead({
+      company: value('company'),
+      email: email,
+      name: value('name'),
+      phone: value('phone'),
+      title: leadSource,
+      request: requestSource
+    }).then(() => {
+      document.getElementById('name').value = ''
+      document.getElementById('email').value = ''
+      document.getElementById('company').value = ''
+      document.getElementById('phone').value = ''
+      window.DialogAlert.show("Success!", "Thanks for your interest. We're reviewing your request and will be in touch shortly.")
+    })
+  }
+  window.submitEmbeddedContact = submitEmbeddedContact
+
+  function clearErrors () {
+    document.getElementById('error').textContent = ''
+    document.getElementById('error').style.setProperty('display', 'none')
+  }
+
+  function showError(field, message) {
+    const fieldSection = document.getElementById('error')
+    fieldSection.style.setProperty('display', 'block')
+    fieldSection.textContent = message
+  }
+
+  function validateRequired (field, friendlyName) {
+    const value = document.getElementById(field).value
+    if (value.trim() === '') {
+      showError(field, `${friendlyName} is required`)
+      return false
+    }
+    return true
+  }
+
+  function value (field) {
+    return document.getElementById(field).value
+  }
+</script>
+
+<div class="flex flex-col form mt-[4vh] mx-auto p-10 rounded-lg shadow-xl w-[30vw] max-md:w-[80vw]" style="background-color: #FFFFFF">
+  <div class="font-bold text text-3xl text-left">Request a free demo</div>
+  <div id="error"></div>
+  <div class="flex flex-col">
+    <div class="label">Name</div>
+    <div class="input" ><input id="name" name="name" type="text"/></div>
+  </div>
+  <div class="email flex flex-col">
+    <div class="label">Business Email</div>
+    <div class="input" ><input class="input" id="email" name="email" type="text"/></div>
+  </div>
+  <div class="company flex flex-col">
+    <div class="label">Company</div>
+    <div class="input" ><input class="input" id="company" name="company" type="text"/></div>
+  </div>
+  <div class="phone flex flex-col">
+    <div class="label">Phone (Optional)</div>
+    <div class="input" ><input class="input" id="phone" name="phone" type="text"/></div>
+  </div>
+  <div class="mx-auto w-full">
+    <button class="button-gradient cursor-pointer w-full" onclick="window.submitEmbeddedContact()">Submit</button>
+  </div>
+</div>

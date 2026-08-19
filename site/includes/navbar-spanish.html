@@ -1,0 +1,52 @@
+{% include './stripe-crawl.html' %}
+
+<div class="flex flex-row  h-[15vh] navbar w-full max-md:flex-wrap max-md:h-full" style="background-color: var(--primary-color-dark)">
+  
+  <div class="h-full my-auto py-[3vh] max-md:py-[1vh] max-md:mx-auto">
+    <a class="w-full" href="/"><img class="ml-(--margin-x) w-[20vw] 3xl:w-[15vw] 3xl:ml-(--margin-x-big) max-md:mx-auto max-md:w-[50vw]" src="/static/image/logo-cropped.svg" alt="Bespoken Logo" /></a>
+  </div>
+  <div class="flex flex-row flex-none grow-1 justify-end my-12 page-margin-right space-x-6 space-y-5 max-md:flex-wrap max-md:justify-around max-md:my-3 max-md:text-center max-md:space-x-0 max-md:w-full" >
+    <div class="menu-item max-md:basis-1/3"><a href="/#" >Testing Tools</a></div>
+    <div class="menu-item max-md:basis-1/3"><a href="/pricing/">Pricing</a></div>
+    <div class="menu-item max-md:basis-1/3"><a href="https://read.bespoken.ai" target="_blank">Docs</a></div>
+    <div class="menu-item max-md:basis-1/3"><a href="/blog/">Blog</a></div>
+    <div class="menu-item max-md:basis-1/3"><a href="/about/">About</a></div>
+    <div class="button-primary max-md:basis-1/3" onclick="javascript:window.open('https://dashboard.bespoken.ai/signup', '_blank')">LOGIN</div>
+    <div class="button-secondary cursor-pointer max-md:basis-1/3" onclick="javascript:window.open('https://dashboard.bespoken.ai', '_blank')">SIGN IN</div>
+  </div>
+</div>
+<style>
+  .menu-item {
+    color: white;
+    font-family: Poppins;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+</style>
+
+<script>
+  productMenu = document.getElementById('menu')
+  productMenu.addEventListener('mouseover', () => {
+    const menuOptions = document.getElementById('menu-options')
+    const menuName = document.getElementById('menu-name')
+    menuOptions.style.position = "absolute";
+    menuOptions.style.display = 'block'
+    menuOptions.style.top = (menuName.offsetTop + menuName.offsetHeight) + 'px'
+    menuOptions.style.left = (menuName.offsetLeft) + 'px'
+    console.info('screen width: ' + window.screen.width)
+    // If the width is less than 48 rem (our small screen breakpoint)
+    if (window.screen.width < 768) {
+      // We center the menu - the 100 is half the menu width
+      
+      menuOptions.style.left = (window.screen.width / 2 - (100)) + 'px'
+      menuOptions.style.marginLeft = 'auto'
+      menuOptions.style.marginRight = 'auto'
+    }
+  })
+
+  productMenu.addEventListener('mouseout', () => {
+    const menuOptions = document.getElementById('menu-options')
+    menuOptions.style.display = 'none'
+  })
+  
+</script>

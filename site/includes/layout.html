@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "./head.html" %}
+  <!-- We put this outside the body so we can easily blur the everything else when it shows -->
+  {% include './dialog-alert.html' %}
+  {% include "./dialog-crawl.html" %}
+  
+  <body style="background: white">
+    {% include "./dialog-newsletter.html" %}
+  
+    {% if docType == "GOOGLE" %}
+      <link rel="stylesheet" type="text/css" href="/static/css/docpress.css" />
+    {% endif %}
+
+    <div class="flex flex-col" id="layout">
+      <div class="header">
+        {% if header_variant == "spanish-navbar" %}
+          {% include "./navbar-spanish.html" %}
+        {% elif header_variant == "logo-only" %}
+          {% include "./navbar-logo-only.html" %}
+        {% else %}
+          {% include "./navbar.html" %}
+        {% endif %}
+      </div>
+      <div id="main">
+        {{ content | safe }}
+      </div>
+      <div id="footer">
+        {% include "./footer.html" %}
+      </div>
+    </div>
+    <script>
+      (() => {
+        const header = document.querySelector('.header');
+        if (!header) return;
+
+        const updateHeader = () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 20);
+        };
+
+        updateHeader();
+        window.addEventListener('scroll', updateHeader, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+---
+date: 2025-04-11
+layout: layout
+permalink: /unsubscribe/
+sitemap: false
+title: Unsubscribe
+---
+<div>
+  <div class="flex flex-col hidden" id="unsubscribed">
+    <div class="headline mt-20 font-bold">
+      The email: <span id="emailAddressConfirmed"></span> has been unsubscribed.
+    </div>
+    <div class="headline mb-20 mt-5">
+      We are sorry to see you go! Come back anytime.
+    </div>
+  </div>
+  <div class="flex flex-col" id="confirm">
+    <div class="headline mb-5 mt-20 font-bold">
+      The email: <span id="emailAddress"></span> will be unsubscribed.<br>Click to confirm.
+    </div>
+    <div class="mb-20 mx-auto">
+      <button class="button-primary-dark cursor-pointer" onclick="unsubscribe()">Unsubscribe</button>
+    </div>
+  </div>
+  
+</div>
+
+<script type="module">
+  import api from '/static/js/api.js'
+  const params = new URLSearchParams(document.location.search);
+  const emailBase64 = params.get('id')
+  const email = atob(emailBase64)
+  document.getElementById('emailAddress').innerText = email
+  document.getElementById('emailAddressConfirmed').innerText = email
+
+  window.unsubscribe = () => {  
+    document.getElementById('confirm').style.setProperty('display', 'none')
+    document.getElementById('unsubscribed').style.setProperty('display', 'flex')
+    api.unsubscribe(email)
+  }
+
+  
+</script>

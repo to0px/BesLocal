@@ -1,0 +1,38 @@
+---
+author: John Kelvie
+cardURL: /static/image/blog-elevance-card.png
+date: 2025-09-17
+layout: layout
+permalink: /blog/healthcare-ivr-testing/
+summary: How one of the largest insurance companies in the world saved time and improved quality with automated IVR testing
+tags: blog
+title: How one of world's biggest healthcare providers automated IVR Testing
+---
+<link rel="stylesheet" type="text/css" href="/static/css/docpress.css" />
+<div id="article-holder">
+  <div><img src="/static/image/blog-elevance-hero.png" alt="Healthcare automated IVR testing" /></div>
+  <div id="article">
+
+  </div>
+  
+</div>
+
+<div id="reloader" style="display: none;position: absolute; top: 10px; right: 10px;">
+  <button style="cursor: pointer;" onclick="window.loadArticle(true)">⎋</button>
+</div>
+<script type="module">
+  import Docpress from '/static/js/docpress.js'
+  const docpress = new Docpress()
+  function loadArticle (refresh = false) {
+    docpress.fetchArticle('elevance-blog-post', refresh).then((s) => {
+      //console.info('found: ' + s)
+      document.getElementById('article').innerHTML = s
+    })
+
+  }
+  if (window.location.href.includes('localhost')) {
+    document.getElementById('reloader').style.setProperty('display', 'block')
+  }
+  window.loadArticle = loadArticle
+  loadArticle()
+</script>

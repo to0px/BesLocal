@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include "./head.html" %}
+  <!-- We put this outside the body so we can easily blur the everything else when it shows -->
+  <link rel="stylesheet" type="text/css" href="/static/css/docpress.css" />
+  
+  <body style="background: white">
+    
+    <div class="flex flex-col" id="layout">
+      <div class="header">
+       {% include "./navbar.html" %}
+      </div>
+      <div id="article">
+        {{ content | safe }}
+      </div>
+      <div id="footer">
+        {% include "./footer.html" %}
+      </div>
+    </div>
+    {% include "./dialog-newsletter.html" %}
+    {% include './dialog-alert.html' %}
+    {% include "./dialog-crawl.html" %}
+  
+  </body>
+</html>

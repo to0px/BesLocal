@@ -1,0 +1,113 @@
+﻿<script type="module">
+  import API from '/static/js/api.js'
+  document.getElementById('newsletter-submit').addEventListener('click', (e) => submitNewsletter(e))
+  function submitNewsletter (e) {
+    e.stopPropagation()
+    
+    const email = document.getElementById('newsletter-email').value
+    API.createLead({
+      email: email,
+      request: 'NEWSLETTER'
+    }).then(() => {
+      document.getElementById('newsletter-email').value = ''
+    })
+    
+    window.DialogAlert.show('Newsletter Subscribed', 'You have been added to our newsletter. Thank you for your interest in Bespoken AI!')
+  }
+</script>
+
+<style>
+  .icons a img {
+    width: 1.8vw;
+  }
+  .compliance-badges img {
+    height: 5.5vw;
+    min-height: 56px;
+    max-height: 92px;
+    width: auto;
+  }
+
+  @media (max-width: 768px) {
+    .compliance-badges img {
+      height: 70px;
+    }
+  }
+</style>
+<div class="flex flex-col">
+  <img src="/static/image/dash-gradient.svg" alt="Line" />
+  <div class="flex flex-row mt-20 page-margin max-md:flex-wrap">
+    <div class="flex flex-col w-[35vw] max-md:w-full">
+      <div class="font-bold text text-lg">Join our newsletter</div>
+      <p class="text-sm 3xl:max-w-[25vw]">
+        <span>
+          <span class="span0-1 poppins-light-port-gore-18px">Stay up to date with the latest news</span>
+          <span class="span1 body-regular">from Bespoken and conversational AI!</span>
+        </span>
+      </p>
+    </div>
+    <div class="flex flex-col ml-auto mr-0 max-md:w-full">
+      <div class="flex flex-row max-md:flex-wrap max-md:basis-full">
+        <div class="max-md:w-full max-md:mt-4"><input class="px-2 py-2 w-[20vw] text text-sm max-md:w-full" id="newsletter-email" type="text" placeholder="Your email address" style="border-radius: 5px;border-width: 1px;"/></div>
+        <div class="button-9 ml-3 max-md:mt-4 max-md:ml-0 max-md:w-full"><div class="button-purple cursor-pointer max-md:w-full" id="newsletter-submit">SUBSCRIBE</div></div>
+      </div>
+    </div>
+    
+  </div>
+  <div class="page-margin my-20">
+    <img class="w-full " src="/static/image/dash-monochrome.svg" alt="Line" />
+  </div>
+     
+  <div class="flex flex-row mb-10 page-margin max-md:flex-wrap ">
+    <div class="flex flex-col grow max-w-[40vw] max-md:basis-full max-md:max-w-full">
+      <img class="w-[20vw] max-md:w-full" src="/static/image/logo-monochrome.svg" alt="Long Logotype" />
+      <div class="compliance-badges flex flex-row items-center gap-3 mt-6 max-md:justify-center">
+        <img src="/static/image/compliance_seal_1.svg" alt="ISO compliance seal" />
+        <img src="/static/image/21972-312_SOC_NonCPA_Blk.png" alt="SOC compliance seal black" />
+       
+      </div>
+      {% if permalink == '/about/' %}
+         <div class="compliance-badges flex flex-row gap-3 mt-3 max-md:flex-wrap max-md:w-full">
+          <img src="/static/image/logo-google-for-startups.png" alt="Google for Startups Accelerator" />
+          <img src="/static/image/logo-speechmatics.svg" alt="Speechmatics Startup Program" />
+         </div>
+      {% endif %}
+      <p class="mt-5 font-light text-[18px]">
+        <span>
+          <span class="text">Bespoken enables enterprises to optimize</span>
+          <span class="text">
+            contact center, customer journeys through automated testing, monitoring, and </span>
+          <span class="text">benchmarking for chatbots and IVR.</span>
+        </span>
+      </p>
+      
+      <div class="mt-20 font-light text text-sm max-md:mt-5">
+        <div>
+          <a href='/privacy/'>Privacy Policy</a> - <a href='/terms/'>Terms of Service</a>
+        </div>
+        <div>
+          <span class="span">Copyright © 2017 – 2026 Bespoken Holdings, Inc. All Rights Reserved - Version: {{version}} </span>    
+        </div>
+      </div>  
+    </div>
+
+    <div class="flex flex-col w-[40vw] text-right max-md:basis-full max-md:w-full max-md:mt-5">
+      <div class="flex flex-row icons justify-end space-x-2 max-md:hidden">
+        <a class="cursor-pointer" href="https://github.com/bespoken"><img class="github" src="/static/image/social-github.svg" alt="GitHub icon" /></a>
+        <a class="cursor-pointer" href="https://x.com/bespokenai"><img class="x" src="/static/image/social-x.svg" alt="X icon" /></a>
+        <a class="cursor-pointer" href="https://www.linkedin.com/company/bespokenai/"><img class="linkedin" src="/static/image/social-linkedin.svg" alt="LinkedIn icon" /></a>
+      </div>
+      <div class="flex flex-col font-light ml-auto mr-0 mt-5 space-y-3 text max-md:hidden">
+        <div><a href="/">Home</a></div>
+        <div><a href="/contact/">Contact Us</a></div>
+        <div><a href="/for-cyara-customers/">Comparison</a></div>
+        <div><a href="/pricing/">Pricing</a></div>
+        <div><a href="https://read.bespoken.ai" target="_blank">Docs</a></div>
+        <div><a href="/terms/">Terms Of Service</a></div>
+        <div><a href="/about/">About</a></div>
+       
+      </div>
+    </div>
+  </div>
+
+  
+</div>

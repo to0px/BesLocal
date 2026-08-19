@@ -1,0 +1,69 @@
+
+br {
+  padding-bottom: 5vh !important;
+}
+
+.company {
+  font-weight: bold;
+  font-size: 18pt;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center; 
+}
+
+.list {
+  list-style-type: disc;
+  margin-left: 3vw;
+}
+
+.normal {
+  font-size: 14pt;
+}
+
+p {
+  margin-bottom: 2vh;
+}
+
+.section-number {
+  font-weight: bold;
+}
+
+.subpoint {
+  margin-top: 0.5vh;
+  margin-left: 1vw;
+}
+
+.subpoint-2 {
+  margin-left: 2vw;
+}
+
+.terms {
+  margin-bottom: 10vh;
+  margin-left: 10vw;
+  margin-right: 10vw;
+  margin-top: 4vh;
+}
+
+.terms .section {
+  font-family: Poppins;
+  font-size: 18pt;
+  font-weight: bold;
+  margin-bottom: 0.5vh;
+  margin-left: 0vw;
+  margin-right: 0vw;
+  margin-top: 2vh;
+  padding: 0vw;
+}
+
+.terms .title {
+  font-size: 24pt;
+  line-height: 120%;
+}
+
+@media (width >= 120rem) {
+
+  .terms {
+    margin-left: var(--margin-x-big);
+    margin-right: var(--margin-x-big);
+  }
+}

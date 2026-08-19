@@ -1,0 +1,78 @@
+---
+title: Contact
+centered: true
+date: 2025-03-04
+layout: layout
+permalink: /contact/
+author: John Kelvie
+---
+<script type="module">
+  import API from '/static/js/api.js'
+  import FormUtil from '/static/js/form-util.js'
+  const formUtil = new FormUtil('contact-error')
+  const params = new URLSearchParams(document.location.search);
+  const requestType = params.get('type') || 'NOT_SET'
+  async function submitContact (e) {
+    e.stopPropagation()
+    formUtil.clearErrors()
+    const email = document.getElementById('email').value
+    if (!formUtil.validateRequired('firstName', 'First name')) return
+    if (!formUtil.validateRequired('lastName', 'Last name')) return
+    if (!formUtil.validateRequired('email', 'Email address')) return
+    if (!formUtil.validateRequired('company', 'Company name')) return
+
+    const response = await API.validateEmail(email)
+    if (response) {
+      formUtil.showError('email', response)
+      return
+    }
+
+    API.createLead({
+      company: formUtil.value('company'),
+      email: email,
+      firstName: formUtil.value('firstName'),
+      lastName: formUtil.value('lastName'),
+      message: formUtil.value('message'),
+      phone: formUtil.value('phone'),
+      request: requestType
+    })
+    window.DialogAlert.show()
+  }
+  window.submitContact = submitContact
+
+</script>
+
+<div class="flex flex-col form mt-[4vh] mx-auto max-w-[50vw]">
+  <div class="text text-3xl font-bold mx-auto">Contact Us</div>
+  <div class="text text-lg font-medium mx-auto" style="margin-top: 2vh;">Please fill out the form below and we will be in touch shortly.</div>
+  <div class="form-error" id="contact-error"></div>
+  <div class="flex flex-row space-x-6">
+    <div class="firstName w-1/2 flex flex-col">
+      <div class="label">First Name</div>
+      <div class="input" ><input id="firstName" name="firstName" type="text"/></div>
+    </div>
+    <div class="lastName flex flex-col w-1/2">
+      <div class="label">Last Name</div>
+      <div class="input"><input id="lastName" name="lastName" type="text"/></div>
+    </div>
+  </div>
+  <div class="email flex flex-col">
+    <div class="label">Work Email</div>
+    <div class="input" ><input class="input" id="email" name="email" type="text"/></div>
+  </div>
+  <div class="company flex flex-col">
+    <div class="label">Company Name</div>
+    <div class="input" ><input class="input" id="company" name="company" type="text"/></div>
+  </div>
+  <div class="phone flex flex-col">
+    <div class="label">Phone (Optional)</div>
+    <div class="input" ><input class="input" id="phone" name="phone" type="text"/></div>
+  </div>
+  <div class="flex flex-col">
+    <div class="label">Message (Optional)</div>
+    <div class="input" ><textarea class="input px-3.5 py-2" id="message" name="message" placeholder="Tell us a bit about your testing requirements so we can tailor our response appropriately." rows="4"></textarea></div>
+  </div>
+  <div class="mx-auto mb-20">
+    <button class="button-primary-medium cursor-pointer" onclick="window.submitContact(event)">Submit</button>
+  </div>
+</div>

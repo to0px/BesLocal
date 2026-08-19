@@ -1,0 +1,1328 @@
+---
+title: Agentic AI
+date: 2025-08-03
+layout: layout
+permalink: /agentic-ai-testing/
+author: John Kelvie
+---
+
+<style>
+
+/* ═══════════════════════════════════════════════
+   TOKENS — exact bespoken.ai brand (from main.css)
+═══════════════════════════════════════════════ */
+:root {
+  --dark:       #281D51;
+  --dark-deep:  #2B205A;
+  --purple:     #6C23EB;
+  --blue:       #4D5FFF;
+  --cyan:       #3fd5ff;
+
+  --text-on-dark:       #ffffff;
+  --text-muted-on-dark: rgba(255,255,255,0.65);
+  --text-dim-on-dark:   rgba(255,255,255,0.38);
+
+  --text-on-light:       #281D51;
+  --text-muted-on-light: #534D7A;
+  --text-dim-on-light:   #9B91C0;
+
+  --border-on-dark:  rgba(255,255,255,0.12);
+  --border-on-light: rgba(108,35,235,0.15);
+
+  --font-display: 'Poppins',    sans-serif;
+  --font-body:    'Open Sans',  sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius:      12px;
+  --radius-lg:   20px;
+  --radius-pill: 50px;
+  --max-w:       1120px;
+  --fade-h: 90px;
+}
+
+.agentic-ai-page {
+  background: #fff;
+  color: var(--text-on-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION BG HELPERS
+═══════════════════════════════════════════════ */
+.s-dark {
+  background: linear-gradient(
+    to bottom,
+    var(--dark) 0%,
+    var(--dark) calc(100% - var(--fade-h)),
+    #ffffff 100%
+  );
+  color: var(--text-on-dark);
+}
+.s-light {
+  background: #ffffff;
+  color: var(--text-on-light);
+}
+.inner h2{display: inline;}
+.inner { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem }
+.section-pad    { padding-top: 96px; padding-bottom: calc(96px + var(--fade-h)) }
+.section-pad-sm { padding-top: 80px; padding-bottom: calc(80px + var(--fade-h)) }
+.s-light .section-pad,
+.s-light .section-pad-sm { padding-bottom: 80px }
+
+/* ═══════════════════════════════════════════════
+   EYEBROW
+═══════════════════════════════════════════════ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .14em;
+  margin-bottom: 1.25rem;
+  width: 100%; max-width: 100%;
+}
+.s-dark  .eyebrow { color: var(--cyan) }
+.s-dark  .eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--cyan) }
+.s-light .eyebrow { color: var(--purple) }
+.s-light .eyebrow::before { content:''; display:block; width:20px; height:1px; background:var(--purple) }
+
+/* ═══════════════════════════════════════════════
+   HEADINGS + TEXT
+═══════════════════════════════════════════════ */
+h1,h2,h3,h4 { font-family: var(--font-display); line-height: 1.2 }
+h1 { font-size: clamp(34px,4.2vw,54px); font-weight: 700 }
+h2 { font-size: clamp(26px,3.8vw,42px); font-weight: 700 }
+h3 { font-size: 21px; font-weight: 600 }
+
+.s-dark  h1, .s-dark  h2, .s-dark  h3, .s-dark  h4 { color: #fff }
+.s-light h1, .s-light h2, .s-light h3, .s-light h4 { color: var(--dark) }
+.s-dark  p { color: var(--text-muted-on-dark) }
+.s-light p { color: var(--text-muted-on-light) }
+
+
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+  border: none;
+  color: #fff; text-decoration: none;
+  padding: 14px 30px; border-radius: var(--radius-pill);
+  font-family: var(--font-display); font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; gap: 8px; line-height: 1;
+  transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 24px rgba(108,35,235,0.45), 0 0 0 1px rgba(108,35,235,0.25);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 40px rgba(108,35,235,0.65), 0 0 0 1px rgba(108,35,235,0.4) }
+.btn-secondary {
+  color: rgba(255,255,255,0.88); text-decoration: none;
+  padding: 14px 30px; border-radius: var(--radius-pill);
+  font-family: var(--font-display); font-weight: 500; font-size: 15px;
+  border: 2px solid rgba(255,255,255,0.45);
+  display: inline-flex; align-items: center; gap: 8px; line-height: 1;
+  transition: all .18s;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.85); color: #fff; background: rgba(255,255,255,0.06) }
+.s-light .btn-secondary { color: var(--text-muted-on-light); border-color: rgba(108,35,235,0.35) }
+.s-light .btn-secondary:hover { border-color: var(--purple); color: var(--purple); background: rgba(108,35,235,0.04) }
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+#hero-wrap {
+  padding-top: 120px;
+  padding-bottom: calc(80px + var(--fade-h));
+}
+#hero {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 2rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(63,213,255,0.12);
+  border: 1px solid rgba(63,213,255,0.3);
+  color: var(--cyan);
+  font-size: 11.5px; font-weight: 600; font-family: var(--font-mono);
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: var(--radius-pill); margin-bottom: 1.5rem;
+}
+.hero-kicker-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero h1 { margin-bottom: 1.25rem }
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--cyan) 0%, #fff 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero p { font-size: 18px; margin-bottom: 2rem; line-height: 1.75 }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap }
+
+/* ═══════════════════════════════════════════════
+   CONFIDENCE WIDGET
+═══════════════════════════════════════════════ */
+.confidence-widget {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: var(--radius-lg); padding: 28px;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+.confidence-widget::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+}
+.conf-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px }
+.conf-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim-on-dark); text-transform: uppercase; letter-spacing: .1em }
+.conf-badge {
+  background: rgba(63,213,255,0.12); color: var(--cyan);
+  font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+  padding: 4px 12px; border-radius: var(--radius-pill);
+  border: 1px solid rgba(63,213,255,0.25);
+  display: flex; align-items: center; gap: 5px;
+}
+.conf-badge::before { content:''; width:5px; height:5px; border-radius:50%; background: var(--cyan); animation: pulse 2s infinite }
+.conf-score {
+  font-family: var(--font-display); font-size: 64px; font-weight: 800;
+  color: var(--cyan); line-height: 1; margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.conf-score span { font-size: 32px; color: var(--text-muted-on-dark) }
+.conf-sublabel { font-size: 13px; color: var(--text-dim-on-dark); margin-bottom: 20px }
+.conf-bar-track { height: 6px; background: rgba(255,255,255,.08); border-radius: var(--radius-pill); margin-bottom: 24px; overflow: hidden }
+.conf-bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--cyan)); border-radius: var(--radius-pill); width: 0% }
+.conf-metrics { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px }
+.conf-metric {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 10px 8px; text-align: center; transition: border-color .18s;
+}
+.conf-metric:hover { border-color: rgba(255,255,255,0.22) }
+.conf-metric-val { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #fff; display: block }
+.conf-metric-key { font-size: 10px; color: var(--text-dim-on-dark); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em }
+
+/* ═══════════════════════════════════════════════
+   PRODUCT SHOWCASE (hero full-width)
+═══════════════════════════════════════════════ */
+.product-showcase {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 52px 2rem 0;
+}
+.browser-frame {
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.1);
+  transform: perspective(1200px) rotateX(2deg);
+  transform-origin: top center;
+}
+.browser-bar {
+  background: #242038; padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.b-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0 }
+.b-dot-r { background: #ff5f57 }
+.b-dot-y { background: #ffbd2e }
+.b-dot-g { background: #28c840 }
+.browser-url {
+  flex: 1; background: rgba(255,255,255,0.07);
+  border-radius: 6px; padding: 4px 14px;
+  font-family: var(--font-mono); font-size: 11.5px;
+  color: rgba(255,255,255,0.38); margin: 0 8px;
+}
+
+/* ── App layout inside browser ── */
+.app-layout { display: flex; height: 370px; overflow: hidden }
+
+.app-sidebar {
+  width: 215px; background: #1a1d2e; padding: 14px 10px;
+  flex-shrink: 0; overflow: hidden; display: flex; flex-direction: column;
+}
+.app-sidebar-logo {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 6px; margin-bottom: 22px;
+}
+.app-logo-icon {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(135deg, #6C23EB, #3fd5ff);
+  flex-shrink: 0;
+}
+.app-logo-text { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.9) }
+.app-nav-section { margin-bottom: 18px }
+.app-nav-label {
+  font-size: 9.5px; color: rgba(255,255,255,0.3);
+  text-transform: uppercase; letter-spacing: .14em;
+  font-family: var(--font-mono); padding: 0 8px; margin-bottom: 4px; display: block;
+}
+.app-nav-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 8px; border-radius: 6px;
+  font-size: 11.5px; color: rgba(255,255,255,0.5);
+  font-family: var(--font-body); cursor: default; margin-bottom: 1px;
+}
+.app-nav-item.active { background: rgba(77,95,255,0.85); color: #fff; font-weight: 600 }
+.nav-icon { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.65 }
+.app-nav-item.active .nav-icon { opacity: 1 }
+.nav-beta { font-family: var(--font-mono); font-size: 7.5px; font-weight: 700; background: #6C23EB; color: #fff; border-radius: 3px; padding: 1px 4px; margin-left: 2px; letter-spacing: .04em }
+.nav-show-more { color: rgba(255,255,255,0.3); font-size: 10.5px }
+.sidebar-footer { margin-top: auto; padding: 8px 6px 0; border-top: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 8px }
+.sidebar-avatar { width: 26px; height: 26px; border-radius: 6px; background: rgba(108,35,235,0.35); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.8); flex-shrink: 0 }
+
+.app-main { flex: 1; background: #f4f5f9; padding: 22px 24px; overflow: hidden }
+.app-breadcrumb { font-size: 11px; color: #9b91c0; font-family: var(--font-mono); margin-bottom: 5px }
+.app-main-title { font-size: 22px; font-weight: 700; color: #281D51; font-family: var(--font-display); margin-bottom: 18px; line-height: 1.2 }
+.sim-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px }
+.sim-card {
+  background: #fff; border: 1px solid #e5e2f0;
+  border-radius: 10px; padding: 16px 14px;
+  box-shadow: 0 2px 8px rgba(40,29,81,0.05);
+}
+.sim-card-name { font-size: 13px; font-weight: 600; color: #281D51; font-family: var(--font-display); margin-bottom: 4px; line-height: 1.3 }
+.sim-card-meta { font-size: 10.5px; color: #9b91c0; font-family: var(--font-mono); margin-bottom: 10px }
+.sim-score-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 12px }
+.sim-score-num { font-size: 20px; font-weight: 800; font-family: var(--font-display) }
+.sim-score-num.col-g { color: #2e7d32 }
+.sim-score-num.col-a { color: #e65100 }
+.sim-score-num.col-r { color: #c62828 }
+.sim-score-none { font-size: 11.5px; color: #bbb; font-family: var(--font-mono) }
+.sim-score-lbl { font-size: 10px; color: #c0bad6; font-family: var(--font-mono) }
+.sim-btns { display: flex; gap: 6px }
+.sim-btn {
+  flex: 1; padding: 5px 0; border-radius: 6px; border: none; cursor: default;
+  font-size: 11px; font-weight: 600; font-family: var(--font-display); text-align: center;
+}
+.sim-btn-m { background: #ede7f6; color: #6C23EB }
+.sim-btn-r { background: #6C23EB; color: #fff }
+
+/* ═══════════════════════════════════════════════
+   PROBLEMS
+═══════════════════════════════════════════════ */
+.problems-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 16px; margin-top: 3rem;
+}
+.problem-card {
+  background: #fff; border: 1px solid rgba(108,35,235,0.14);
+  border-radius: var(--radius); padding: 24px;
+  position: relative; overflow: hidden;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+  box-shadow: 0 2px 16px rgba(40,29,81,0.06);
+}
+.problem-card:hover { border-color: rgba(255,107,91,0.4); box-shadow: 0 8px 32px rgba(40,29,81,0.1); transform: translateY(-2px) }
+.problem-card::before { content: ''; position: absolute; top:0; left:0; right:0; height:3px; background: #FF6B5B; opacity:.7 }
+.problem-icon { width: 40px; height: 40px; background: rgba(255,107,91,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 18px }
+.problem-card h3 { font-size: 16px; margin-bottom: 8px; color: var(--dark) }
+.problem-card p  { font-size: 14px; color: var(--text-muted-on-light); line-height: 1.6 }
+
+/* ═══════════════════════════════════════════════
+   SOLUTION
+═══════════════════════════════════════════════ */
+.solution-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 3rem }
+.solution-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg); padding: 32px;
+  position: relative; overflow: hidden;
+  transition: border-color .18s, transform .18s;
+  display: flex; flex-direction: column;
+}
+.solution-card:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px) }
+.solution-card::before { content: ''; position: absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--purple), var(--cyan)) }
+.solution-num { font-family: var(--font-mono); font-size: 48px; font-weight: 700; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 16px }
+.solution-card h3 { margin-bottom: 12px; font-size: 20px; color: #fff }
+.solution-card > p { font-size: 15px; color: var(--text-muted-on-dark); margin-bottom: 16px }
+.solution-tag { display: inline-block; background: rgba(63,213,255,0.12); color: var(--cyan); font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 6px; margin: 3px 3px 3px 0; font-family: var(--font-mono) }
+.solution-tags { margin-bottom: 20px }
+
+/* ── card product preview (inside solution cards) ── */
+.card-preview {
+  margin-top: auto;
+  background: rgba(255,255,255,0.97);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.card-preview-bar {
+  background: #e8e8ed; padding: 7px 10px;
+  display: flex; align-items: center; gap: 5px;
+  border-bottom: 1px solid #d5d3de;
+}
+.cp-dot { width: 9px; height: 9px; border-radius: 50% }
+.cp-dot-r { background: #ff5f57 }
+.cp-dot-y { background: #ffbd2e }
+.cp-dot-g { background: #28c840 }
+.card-preview-body { padding: 14px 14px 12px; background: #fff }
+
+/* ── Personas table (card 01) ── */
+.persona-table { width: 100%; border-collapse: collapse; font-size: 10.5px }
+.persona-table th { font-family: var(--font-mono); font-size: 9.5px; color: #9b91c0; text-transform: uppercase; letter-spacing: .1em; text-align: left; padding-bottom: 6px; border-bottom: 1px solid #f0eef8; font-weight: 600 }
+.persona-table td { padding: 6px 0; border-bottom: 1px solid #f7f5fc; color: #534d7a; font-family: var(--font-body); vertical-align: middle }
+.persona-table tr:last-child td { border-bottom: none }
+.persona-table td:first-child { font-weight: 600; color: #281D51; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ptag { display: inline-block; background: rgba(108,35,235,0.08); color: #6C23EB; font-size: 9px; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; font-weight: 600 }
+.voice-id { font-family: var(--font-mono); font-size: 9px; color: #b0aac8 }
+
+/* ── Donut charts (card 02) ── */
+.donut-row { display: flex; justify-content: space-around; align-items: center; gap: 4px }
+.donut-item { display: flex; flex-direction: column; align-items: center; gap: 4px }
+.donut-label { font-family: var(--font-mono); font-size: 9.5px; color: #9b91c0; text-transform: uppercase; letter-spacing: .08em; text-align: center }
+.donut-note  { font-family: var(--font-mono); font-size: 8.5px; color: #c0bad6; margin-top: 1px }
+.eval-section-title { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: #281D51; margin-bottom: 10px }
+
+/* ── Line chart (card 03) ── */
+.line-chart-wrap { position: relative }
+.line-chart-title { font-family: var(--font-display); font-size: 11.5px; font-weight: 700; color: #281D51; margin-bottom: 8px }
+.line-chart-subtitle { font-family: var(--font-mono); font-size: 9.5px; color: #9b91c0; margin-bottom: 10px }
+
+/* ═══════════════════════════════════════════════
+   EVALS
+═══════════════════════════════════════════════ */
+.eval-cards { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-top: 3rem }
+.eval-card {
+  background: #fff; border: 1px solid rgba(108,35,235,0.14);
+  border-radius: var(--radius); padding: 20px 16px; text-align: center;
+  box-shadow: 0 2px 16px rgba(40,29,81,0.06);
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+  display: flex;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+}
+.eval-card:hover { border-color: var(--purple); box-shadow: 0 8px 28px rgba(108,35,235,0.12); transform: translateY(-2px) }
+.eval-icon { font-size: 28px; margin-bottom: 10px; display: block }
+.eval-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--dark) }
+.eval-card p  { font-size: 12px; color: var(--text-muted-on-light); line-height: 1.5 }
+
+/* ── Eval product preview (full-width after cards) ── */
+.eval-product-preview {
+  margin-top: 3rem;
+  background: #fff;
+  border: 1px solid rgba(108,35,235,0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(40,29,81,0.08);
+}
+.eval-preview-header {
+  background: #f4f5f9; padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #e8e5f0;
+}
+.eval-preview-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #281D51 }
+.eval-preview-sub   { font-family: var(--font-mono); font-size: 11px; color: #9b91c0 }
+.eval-preview-body  { display: grid; grid-template-columns: 1fr 1fr; gap: 0 }
+.eval-preview-left  { padding: 24px; border-right: 1px solid #f0eef8 }
+.eval-preview-right { padding: 24px }
+.eval-field-label { font-family: var(--font-mono); font-size: 10px; color: #9b91c0; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px }
+.eval-field-val   { font-family: var(--font-body); font-size: 13px; color: #534d7a; margin-bottom: 16px; line-height: 1.5 }
+.eval-field-box   {
+  background: #f9f8fc; border: 1px solid #e5e2f0; border-radius: 8px;
+  padding: 10px 14px; font-size: 13px; color: #281D51; font-family: var(--font-body);
+  margin-bottom: 16px; min-height: 60px; line-height: 1.6;
+}
+.hbar-chart-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: #281D51; margin-bottom: 16px }
+.hbar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px }
+.hbar-name { font-family: var(--font-body); font-size: 11px; color: #534d7a; width: 100px; flex-shrink: 0; text-align: right }
+.hbar-track { flex: 1; height: 10px; background: #f0eef8; border-radius: 5px; overflow: hidden }
+.hbar-fill  { height: 100%; border-radius: 5px; transition: width 1.2s cubic-bezier(.22,1,.36,1) }
+.hbar-fill.col-a { background: linear-gradient(90deg, #6C23EB, #3fd5ff) }
+.hbar-fill.col-b { background: linear-gradient(90deg, #4D5FFF, #6C23EB) }
+.hbar-val { font-family: var(--font-body); font-size: 11px; font-weight: 700; color: #6C23EB; width: 30px; flex-shrink: 0 }
+
+/* ═══════════════════════════════════════════════
+   TIERS
+═══════════════════════════════════════════════ */
+.tiers-wrap { margin-top: 3rem }
+.tier-block  { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px }
+.tier-card   { border: 1px solid var(--border-on-dark); border-radius: var(--radius); padding: 22px 24px; transition: border-color .2s, box-shadow .2s; position: relative; overflow: hidden; cursor: default }
+.tier-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px }
+.tier-card.t1 { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18) }
+.tier-card.t1::before { background: var(--purple) }
+.tier-card.t1:hover { border-color: rgba(108,35,235,0.5); box-shadow: 0 8px 32px rgba(108,35,235,0.18) }
+.tier-card.t1:hover .tier-name { color: rgba(210,180,255,0.95) }
+.tier-card.t2 { background: rgba(255,255,255,0.04); border-color: var(--border-on-dark) }
+.tier-card.t2::before { background: var(--cyan) }
+.tier-card.t2:hover { border-color: rgba(63,213,255,0.4); box-shadow: 0 8px 32px rgba(63,213,255,0.12) }
+.tier-card.t2:hover .tier-name { color: var(--cyan) }
+.tier-card.t3 { background: rgba(255,255,255,0.02); border-color: var(--border-on-dark) }
+.tier-card.t3::before { background: var(--blue) }
+.tier-card.t3:hover { border-color: rgba(77,95,255,0.45); box-shadow: 0 8px 32px rgba(77,95,255,0.15) }
+.tier-card.t3:hover .tier-name { color: rgba(160,175,255,0.95) }
+.tier-top { margin-bottom: 10px }
+.tier-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; transition: color .2s; margin-bottom: 12px }
+.tier-bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px }
+.tier-bar-row { display: flex; align-items: center; gap: 10px }
+.tier-bar-label { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.38); text-transform: uppercase; letter-spacing: .08em; width: 38px; flex-shrink: 0 }
+.tier-bar-segs { display: flex; gap: 4px }
+.seg { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.1) }
+.tier-card.t1 .seg.on { background: var(--purple) }
+.tier-card.t2 .seg.on { background: var(--cyan) }
+.tier-card.t3 .seg.on { background: var(--blue) }
+.tier-card p  { font-size: 13.5px; color: var(--text-muted-on-dark); line-height: 1.6; margin: 0 }
+
+/* Recommendation block */
+.rec-block { display: flex; flex-direction: column; gap: 20px }
+.rec-block h3 { color: #fff; font-size: 19px; margin-bottom: 4px }
+.rec-block > p { font-size: 14px; color: var(--text-muted-on-dark); line-height: 1.65; margin: 0 }
+.rec-bar { display: flex; border-radius: 8px; overflow: hidden; height: 48px; margin-top: 4px }
+.rec-seg { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .05em; transition: opacity .2s }
+.rec-seg span { display: block; font-size: 13px; font-family: var(--font-display); font-weight: 800 }
+.rec-seg.rs-e2e  { background: rgba(108,35,235,0.75); color: #fff; width: 20% }
+.rec-seg.rs-int  { background: rgba(63,213,255,0.65); color: #281D51; width: 50% }
+.rec-seg.rs-comp { background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.8); width: 30% }
+.rec-legend { display: flex; flex-direction: column; gap: 8px }
+.rec-legend-item { display: flex; align-items: flex-start; gap: 10px }
+.rec-legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; margin-top: 3px }
+.rec-legend-dot.e2e  { background: rgba(108,35,235,0.75) }
+.rec-legend-dot.int  { background: rgba(63,213,255,0.65) }
+.rec-legend-dot.comp { background: rgba(255,255,255,0.3) }
+.rec-legend-text strong { display: block; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 1px }
+.rec-legend-text span { font-size: 12px; color: var(--text-muted-on-dark) }
+
+/* kept for any lingering references */
+.bar-fill.lit { opacity: 1 }
+
+/* Tiers closing note */
+.tiers-cta { margin-top: 32px; padding: 24px 32px; border: 1px solid rgba(63,213,255,0.25); border-radius: var(--radius); background: rgba(63,213,255,0.05); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.beta-points { display: flex; flex-direction: column; gap: 7px; margin-top: 10px }
+.beta-pt { font-size: 13px; color: var(--text-muted-on-dark); display: flex; align-items: center; gap: 9px; line-height: 1.4 }
+.beta-pt::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); flex-shrink: 0 }
+.tiers-note {
+  margin-top: 28px;
+  padding: 20px 28px;
+  border-left: 2px solid rgba(63,213,255,0.4);
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  flex-wrap: wrap;
+}
+.tiers-note p { font-size: 15px; color: var(--text-muted-on-dark); line-height: 1.65; margin: 0; max-width: 620px }
+.tiers-note-cta {
+  color: var(--cyan); font-family: var(--font-display); font-size: 14px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  transition: opacity .18s;
+}
+.tiers-note-cta:hover { opacity: .75 }
+
+/* ═══════════════════════════════════════════════
+   CASE STUDY
+═══════════════════════════════════════════════ */
+.case-block {
+  background: #fff; border: 1px solid rgba(108,35,235,0.14);
+  border-radius: var(--radius-lg); padding: 48px; margin-top: 3rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  box-shadow: 0 4px 32px rgba(40,29,81,0.08);
+}
+.case-logo { font-family: var(--font-display); font-size: 26px; font-weight: 400; margin-bottom: 12px; color: var(--dark) }
+.case-logo em { font-style: normal; color: var(--purple) }
+.case-tag { display: inline-block; background: rgba(108,35,235,0.08); color: var(--purple); font-size: 11px; font-weight: 600; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; padding: 5px 12px; border-radius: 6px; margin-bottom: 1.5rem }
+blockquote { font-size: 18px; line-height: 1.65; color: var(--text-muted-on-light); border-left: 3px solid var(--purple); padding-left: 20px; margin: 1.5rem 0; font-family: var(--font-display); font-style: italic }
+.case-attribution { font-size: 13px; color: var(--text-dim-on-light); font-family: var(--font-mono) }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.stat-card { background: rgba(108,35,235,0.04); border: 1px solid rgba(108,35,235,0.12); border-radius: var(--radius); padding: 20px; transition: border-color .18s, box-shadow .18s }
+.stat-card:hover { border-color: rgba(108,35,235,0.28); box-shadow: 0 4px 20px rgba(108,35,235,0.08) }
+.stat-val  { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--purple); display: block; margin-bottom: 4px }
+.stat-desc { font-size: 13px; color: var(--text-muted-on-light); line-height: 1.5 }
+
+/* ═══════════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════════ */
+.timeline { margin-top: 3rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 0; position: relative }
+.timeline::before { content: ''; position: absolute; top: 28px; left: calc(16.67% + 8px); right: calc(16.67% + 8px); height: 1px; background: linear-gradient(90deg, var(--purple), var(--cyan)); opacity: .45 }
+.timeline-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px }
+.timeline-dot { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid var(--purple); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; position: relative; z-index: 1; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--cyan); box-shadow: 0 0 20px rgba(108,35,235,0.3) }
+.timeline-duration { display: inline-block; font-family: var(--font-mono); font-size: 11px; color: var(--cyan); background: rgba(63,213,255,0.12); padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 12px; border: 1px solid rgba(63,213,255,0.2) }
+.timeline-step h3 { font-size: 17px; margin-bottom: 8px; color: #fff }
+.timeline-step p  { font-size: 14px; color: var(--text-muted-on-dark) }
+.timeline-who { font-size: 11px; font-family: var(--font-mono); color: var(--text-dim-on-dark); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px }
+
+/* ═══════════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════════ */
+.cta-wrap {
+  border: 1px solid rgba(108,35,235,0.2); border-radius: var(--radius-lg);
+  padding: 72px 64px; text-align: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(108,35,235,0.05) 0%, rgba(63,213,255,0.04) 100%);
+  box-shadow: 0 8px 48px rgba(40,29,81,0.08);
+}
+.cta-wrap::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 500px; height: 2px; background: linear-gradient(90deg, transparent, var(--purple), var(--cyan), transparent) }
+.cta-wrap h2 { margin-bottom: 1rem; color: var(--dark) }
+.cta-wrap p  { font-size: 17px; color: var(--text-muted-on-light); max-width: 560px; margin: 0 auto 2rem }
+.cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.agentic-ai-page footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.1); padding: 40px 2rem }
+.agentic-ai-page .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap }
+.agentic-ai-page .footer-logo img { height: 28px; filter: brightness(10); opacity: .5; transition: opacity .2s }
+.agentic-ai-page .footer-logo:hover img { opacity: .8 }
+.agentic-ai-page .footer-links { display: flex; align-items: center; gap: 2rem; list-style: none }
+.agentic-ai-page .footer-links a { font-size: 13px; color: rgba(255,255,255,0.38); text-decoration: none; font-family: var(--font-mono); transition: color .18s }
+.agentic-ai-page .footer-links a:hover { color: rgba(255,255,255,0.7) }
+.agentic-ai-page .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); font-family: var(--font-mono) }
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease }
+.fade-in.visible { opacity: 1; transform: translateY(0) }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  #hero                 { grid-template-columns: 1fr; gap: 40px }
+  .solution-grid        { grid-template-columns: 1fr }
+  .tier-block           { grid-template-columns: 1fr }
+  .case-block           { grid-template-columns: 1fr }
+  .timeline             { grid-template-columns: 1fr; gap: 24px }
+  .timeline::before     { display: none }
+  .eval-cards           { grid-template-columns: repeat(2,1fr) }
+  .conf-metrics         { grid-template-columns: repeat(3,1fr) }
+  .dataset-chart        { grid-template-columns: repeat(2,1fr) }
+  .nav-links            { display: none }
+  .sim-grid             { grid-template-columns: repeat(2,1fr) }
+  .eval-preview-body    { grid-template-columns: 1fr }
+  .eval-preview-left    { border-right: none; border-bottom: 1px solid #f0eef8 }
+}
+@media (max-width: 800px) {
+  .problems-grid { grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width: 600px) {
+  .problems-grid { grid-template-columns: 1fr }
+  .stats-grid    { grid-template-columns: 1fr }
+  .eval-cards    { grid-template-columns: 1fr }
+  .cta-wrap      { padding: 40px 24px }
+  .sim-grid      { grid-template-columns: 1fr }
+  .browser-frame { transform: none }
+  .app-sidebar   { display: none }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important } }
+</style>
+
+<!-- ══ HERO  ▸  dark #281D51 → fade white ══════════════════════════════ -->
+<div class="agentic-ai-page">
+<div class="s-dark" id="hero-wrap">
+  <section id="hero" aria-label="Hero">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          Agentic AI Testing
+        </div>
+        <h1>Launch your <em>Agentic AI</em> with confidence</h1>
+        <p>Agentic AI systems are powerful — and unpredictable. Bespoken's simulation and evaluation platform gives you the confidence to launch, and the tools to keep it performing long-term.</p>
+        <div class="hero-actions">
+          <a href="#get-started" class="btn-primary">Start testing →</a>
+          <a href="#solution"    class="btn-secondary">See how it works</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="confidence-widget" role="region" aria-label="Live confidence score demo">
+      <div class="conf-header">
+        <span class="conf-label">System confidence score</span>
+        <span class="conf-badge">Live simulation</span>
+      </div>
+      <div class="conf-score" id="confScore" aria-live="polite">–<span>%</span></div>
+      <p class="conf-sublabel">Based on 1,000-case persona simulation</p>
+      <div class="conf-bar-track" aria-hidden="true">
+        <div class="conf-bar-fill" id="confBar" style="width:0%"></div>
+      </div>
+      <div class="conf-metrics" role="list" aria-label="Evaluation metrics">
+        <div class="conf-metric" role="listitem"><span class="conf-metric-val" id="mAcc">–</span><span class="conf-metric-key">Accuracy</span></div>
+        <div class="conf-metric" role="listitem"><span class="conf-metric-val" id="mComp">–</span><span class="conf-metric-key">Complete</span></div>
+        <div class="conf-metric" role="listitem"><span class="conf-metric-val" id="mPrec">–</span><span class="conf-metric-key">Precision</span></div>
+        <div class="conf-metric" role="listitem"><span class="conf-metric-val" id="mRel">–</span><span class="conf-metric-key">Relevance</span></div>
+        <div class="conf-metric" role="listitem"><span class="conf-metric-val" id="mRes">–</span><span class="conf-metric-key">Resolution</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Product showcase: Simulations Dashboard ── -->
+  <div class="product-showcase fade-in" aria-label="Bespoken dashboard preview">
+    <div class="browser-frame">
+      <div class="browser-bar">
+        <div class="b-dot b-dot-r"></div>
+        <div class="b-dot b-dot-y"></div>
+        <div class="b-dot b-dot-g"></div>
+        <div class="browser-url">dashboard.bespoken.ai / simulations</div>
+      </div>
+      <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="app-sidebar" aria-label="App sidebar">
+          <div class="app-sidebar-logo">
+            <svg width="26" height="26" viewBox="0 0 335 335" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sb-llama-g" x1="0" y1="0" x2="366.466" y2="38.9498" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#923BFF"/>
+                  <stop offset="1" stop-color="#07F5FE"/>
+                </linearGradient>
+              </defs>
+              <path d="M164.639 0C73.5001 1.54705 0 80.1886 0 176.879C0 179.119 -3.72317e-06 181.456 0.0915472 183.696C1.31223 216.49 10.9556 246.979 26.9007 272.78C27.3127 273.634 27.8925 274.423 28.3808 275.278L95.8691 244.385L98.0205 269.815L116.743 181.262L108.244 183.067L129.819 106.569L147.55 48.2969L157.925 65.0565C160.29 68.9402 160.626 73.7748 158.902 77.7391L147.55 103.04L159.07 100.88L186.138 39.9331L194.225 58.0626C195.949 61.9463 195.614 66.4263 193.401 70.0683L177.304 97.2544L189.648 94.9177L243.922 124.263C244.014 124.441 244.09 124.618 244.166 124.779L240.153 150.321C239.665 153.77 237.132 156.445 233.943 157.154L178.768 168.547C178.448 168.547 178.265 168.902 178.448 169.24L235.591 275.004L242.549 335C297.312 305.912 335 245.996 335 176.847C335 175.993 335 175.122 334.924 174.252V174.043C333.535 77.6102 259.074 0 167.523 0H164.639Z" fill="url(#sb-llama-g)"/>
+            </svg>
+            <span class="app-logo-text">Bespoken AI</span>
+          </div>
+
+          <!-- Testing -->
+          <div class="app-nav-section">
+            <span class="app-nav-label">Testing</span>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h4l1.5 2H14v8H2V4z"/></svg>
+              Projects
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="6" r="3"/><path d="M8 9v3M6 12h4"/></svg>
+              Exploratory Testing<span class="nav-beta">BETA</span>
+            </div>
+            <div class="app-nav-item active">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+              Simulations
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="13" rx="1.5"/><path d="M6 6h4M6 9h2"/></svg>
+              Virtual Devices
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M2 6h12M2 10h12M6 2v12"/></svg>
+              Data Tables
+            </div>
+          </div>
+
+          <!-- Monitoring -->
+          <div class="app-nav-section">
+            <span class="app-nav-label">Monitoring</span>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,11 5,7 8,9 11,5 14,8"/></svg>
+              Overview
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 7h12"/></svg>
+              Exclusion Windows
+            </div>
+          </div>
+
+          <!-- Reports -->
+          <div class="app-nav-section">
+            <span class="app-nav-label">Reports</span>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12v10H2z"/><path d="M5 7l2 2 4-4"/></svg>
+              History
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="10" height="9" rx="1"/><path d="M6 4V2.5M10 4V2.5M3 8h10"/></svg>
+              Billing &amp; Usage
+            </div>
+          </div>
+
+          <!-- Projects list -->
+          <div class="app-nav-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px;margin-bottom:4px">
+              <span class="app-nav-label" style="margin-bottom:0;padding:0">Projects</span>
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M12 12l2.5 2.5"/></svg>
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h4l1.5 2H14v7H2V4z"/></svg>
+              AI Studies
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h4l1.5 2H14v7H2V4z"/></svg>
+              Archive
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h4l1.5 2H14v7H2V4z"/></svg>
+              Default Project
+            </div>
+            <div class="app-nav-item nav-show-more">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg>
+              Show 5 More
+            </div>
+          </div>
+
+          <!-- Help -->
+          <div class="app-nav-section">
+            <span class="app-nav-label">Help</span>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10v12H3z"/><path d="M6 6h4M6 9h2"/></svg>
+              Read our docs
+            </div>
+            <div class="app-nav-item">
+              <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+              Guided tours
+              <svg style="margin-left:auto;opacity:.4" width="8" height="8" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2l4 3-4 3"/></svg>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="sidebar-footer">
+            <div class="sidebar-avatar">B</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:10.5px;font-weight:600;color:rgba(255,255,255,0.8);line-height:1.2">Bespoken</div>
+              <div style="font-size:9px;color:rgba(255,255,255,0.35)">Guided Professional</div>
+            </div>
+          </div>
+        </nav>
+        <!-- Main content -->
+        <main class="app-main" aria-label="Simulations list">
+          <div class="app-breadcrumb">Dashboard › Simulations</div>
+          <div class="app-main-title">Simulations</div>
+          <div class="sim-grid">
+            <div class="sim-card">
+              <div class="sim-card-name">Demo Simulation</div>
+              <div class="sim-card-meta">22 personas</div>
+              <div class="sim-score-row">
+                <span class="sim-score-num col-a">70</span>
+                <span class="sim-score-lbl">Score</span>
+              </div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-name">Bespoken Airlines</div>
+              <div class="sim-card-meta">1 persona</div>
+              <div class="sim-score-row">
+                <span class="sim-score-num col-r">12</span>
+                <span class="sim-score-lbl">Score</span>
+              </div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-name">Elevance ASR Simulation</div>
+              <div class="sim-card-meta">6 personas</div>
+              <div class="sim-score-row">
+                <span class="sim-score-num col-g">91</span>
+                <span class="sim-score-lbl">Score</span>
+              </div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-name">Elevance ID Card Simulation</div>
+              <div class="sim-card-meta">5 personas</div>
+              <div class="sim-score-row">
+                <span class="sim-score-num col-r">50</span>
+                <span class="sim-score-lbl">Score</span>
+              </div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-name">Elevance Open-Ended</div>
+              <div class="sim-card-meta">1 persona</div>
+              <div class="sim-score-row"><span class="sim-score-none">No score yet</span></div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-name">Twilio Crawl</div>
+              <div class="sim-card-meta">101 personas</div>
+              <div class="sim-score-row"><span class="sim-score-none">No score yet</span></div>
+              <div class="sim-btns"><div class="sim-btn sim-btn-m">Monitor</div><div class="sim-btn sim-btn-r">Run</div></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <!-- /product showcase -->
+</div>
+
+
+<!-- ══ PROBLEMS  ▸  white ══════════════════════════════════════════════ -->
+<div class="s-light">
+  <section id="problems" class="inner section-pad fade-in" aria-labelledby="problems-heading">
+    <span class="eyebrow">The challenge</span>
+    <h2 id="problems-heading">Agentic AI is hard to test.<br>Even harder to trust in production.</h2>
+    <p style="font-size:17px;max-width:640px;margin-top:1rem">
+      Agentic AI systems interact with customers in real time. When they fail, customers notice first. Here are the five problems teams run into without the right testing approach.
+    </p>
+    <div class="problems-grid" role="list">
+      <div class="problem-card fade-in" role="listitem">
+        <div class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg></div>
+        <h3>Variable behavior</h3>
+        <p>Non-deterministic AI outputs make it nearly impossible to know if your system is working correctly from one test run to the next.</p>
+      </div>
+<div class="problem-card fade-in" role="listitem">
+        <div class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6" stroke-width="2.5"/><line x1="3" y1="12" x2="3.01" y2="12" stroke-width="2.5"/><line x1="3" y1="18" x2="3.01" y2="18" stroke-width="2.5"/></svg></div>
+        <h3>Too many test cases</h3>
+        <p>Manual test creation can't keep pace with real-world customer intent. Teams end up with shallow coverage and false confidence.</p>
+      </div>
+      <div class="problem-card fade-in" role="listitem">
+        <div class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg></div>
+        <h3>Evolving models</h3>
+        <p>Every LLM update can break expected behavior. Without continuous evaluation, you don't know what changed until a customer tells you.</p>
+      </div>
+      <div class="problem-card fade-in" role="listitem">
+        <div class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+        <h3>Bad speech recognition</h3>
+        <p>ASR errors compound throughout agentic flows. A misheard word can derail an entire interaction — and most teams never measure ASR accuracy directly.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══ SOLUTION  ▸  dark → fade white ═════════════════════════════════ -->
+<div class="s-dark">
+  <div id="solution" class="inner section-pad fade-in" aria-labelledby="solution-heading">
+    <span class="eyebrow">How Bespoken helps</span>
+    <h2 id="solution-heading">A complete system for agentic AI confidence</h2>
+    <div class="solution-grid" role="list">
+
+      <!-- Card 01 — Persona-based simulations -->
+      <div class="solution-card fade-in" role="listitem">
+        <div class="solution-num" aria-hidden="true">01</div>
+        <h3>Persona-based simulations</h3>
+        <p>We build detailed personas that reflect your real customer intents, profiles, and edge cases — then simulate conversations automatically. No manual scripting required.</p>
+        <div class="solution-tags"><span class="solution-tag">Intent modeling</span><span class="solution-tag">Customer profiles</span><span class="solution-tag">Edge cases</span></div>
+        <!-- Personas mini preview -->
+        <div class="card-preview">
+          <div class="card-preview-bar">
+            <div class="cp-dot cp-dot-r"></div>
+            <div class="cp-dot cp-dot-y"></div>
+            <div class="cp-dot cp-dot-g"></div>
+          </div>
+          <div class="card-preview-body" style="padding:14px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(108,35,235,0.15),rgba(63,213,255,0.15));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:12px;font-weight:700;color:#281D51">Male Voice — Deep</div>
+                <div style="font-family:var(--font-mono);font-size:9.5px;color:#9b91c0">Persona #1</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f9f8fc;border-radius:7px;border:1px solid #ede9f8">
+                <span style="font-family:var(--font-mono);font-size:9px;color:#9b91c0;text-transform:uppercase;letter-spacing:.1em">Intent</span>
+                <span class="ptag">Book a flight</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f9f8fc;border-radius:7px;border:1px solid #ede9f8">
+                <span style="font-family:var(--font-mono);font-size:9px;color:#9b91c0;text-transform:uppercase;letter-spacing:.1em">Temperament</span>
+                <span style="font-family:var(--font-mono);font-size:10px;font-weight:600;color:#2e7d32">CALM</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#f9f8fc;border-radius:7px;border:1px solid #ede9f8">
+                <span style="font-family:var(--font-mono);font-size:9px;color:#9b91c0;text-transform:uppercase;letter-spacing:.1em">Voice ID</span>
+                <span class="voice-id">en-US-Wavenet-A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 02 — Multi-factor evaluations -->
+      <div class="solution-card fade-in" role="listitem">
+        <div class="solution-num" aria-hidden="true">02</div>
+        <h3>Multi-factor evaluations</h3>
+        <p>Every simulation is scored across five dimensions — accuracy, completeness, precision, relevance, and resolution — using a combination of LLM-based and rules-based evaluators.</p>
+        <div class="solution-tags"><span class="solution-tag">LLM evaluators</span><span class="solution-tag">Rules-based checks</span><span class="solution-tag">Custom metrics</span></div>
+        <!-- Donut charts mini preview -->
+        <div class="card-preview">
+          <div class="card-preview-bar">
+            <div class="cp-dot cp-dot-r"></div>
+            <div class="cp-dot cp-dot-y"></div>
+            <div class="cp-dot cp-dot-g"></div>
+          </div>
+          <div class="card-preview-body">
+            <div class="eval-section-title">Overall Results</div>
+            <div class="donut-row" role="list" aria-label="Metric scores">
+              <!-- Accuracy 70 -->
+              <div class="donut-item" role="listitem">
+                <svg width="62" height="62" viewBox="0 0 62 62" aria-label="Accuracy 70">
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#f0eef8" stroke-width="6"/>
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#e65100" stroke-width="6"
+                    stroke-dasharray="105.6 45.2" stroke-linecap="round"
+                    transform="rotate(-90 31 31)"/>
+                  <text x="31" y="31" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Poppins,sans-serif" font-size="12" font-weight="800" fill="#281D51">70</text>
+                </svg>
+                <span class="donut-label">Accuracy</span>
+              </div>
+              <!-- Precision 70 -->
+              <div class="donut-item" role="listitem">
+                <svg width="62" height="62" viewBox="0 0 62 62" aria-label="Precision 70">
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#f0eef8" stroke-width="6"/>
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#e65100" stroke-width="6"
+                    stroke-dasharray="105.6 45.2" stroke-linecap="round"
+                    transform="rotate(-90 31 31)"/>
+                  <text x="31" y="31" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Poppins,sans-serif" font-size="12" font-weight="800" fill="#281D51">70</text>
+                </svg>
+                <span class="donut-label">Precision</span>
+              </div>
+              <!-- Relevance 67 -->
+              <div class="donut-item" role="listitem">
+                <svg width="62" height="62" viewBox="0 0 62 62" aria-label="Relevance 67">
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#f0eef8" stroke-width="6"/>
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#e65100" stroke-width="6"
+                    stroke-dasharray="101.0 49.8" stroke-linecap="round"
+                    transform="rotate(-90 31 31)"/>
+                  <text x="31" y="31" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Poppins,sans-serif" font-size="12" font-weight="800" fill="#281D51">67</text>
+                </svg>
+                <span class="donut-label">Relevance</span>
+              </div>
+              <!-- Resolution 71 -->
+              <div class="donut-item" role="listitem">
+                <svg width="62" height="62" viewBox="0 0 62 62" aria-label="Resolution 71">
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#f0eef8" stroke-width="6"/>
+                  <circle cx="31" cy="31" r="24" fill="none" stroke="#f9a825" stroke-width="6"
+                    stroke-dasharray="107.1 43.7" stroke-linecap="round"
+                    transform="rotate(-90 31 31)"/>
+                  <text x="31" y="31" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Poppins,sans-serif" font-size="12" font-weight="800" fill="#281D51">71</text>
+                </svg>
+                <span class="donut-label">Resolution</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 03 — Ongoing regression tests -->
+      <div class="solution-card fade-in" role="listitem">
+        <div class="solution-num" aria-hidden="true">03</div>
+        <h3>Ongoing regression tests</h3>
+        <p>Once your system stabilizes, simulation findings transfer into curated functional test suites. Your team runs them continuously — so you always know where you stand.</p>
+        <div class="solution-tags"><span class="solution-tag">Curated test suites</span><span class="solution-tag">CI/CD integration</span><span class="solution-tag">Drift detection</span></div>
+        <!-- Line chart mini preview -->
+        <div class="card-preview">
+          <div class="card-preview-bar">
+            <div class="cp-dot cp-dot-r"></div>
+            <div class="cp-dot cp-dot-y"></div>
+            <div class="cp-dot cp-dot-g"></div>
+          </div>
+          <div class="card-preview-body">
+            <div class="line-chart-title">Overall Accuracy Over Time</div>
+            <svg viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Accuracy over time chart" style="width:100%;display:block">
+              <!-- grid lines -->
+              <line x1="30" y1="10" x2="290" y2="10" stroke="#f0eef8" stroke-width="1"/>
+              <line x1="30" y1="35" x2="290" y2="35" stroke="#f0eef8" stroke-width="1"/>
+              <line x1="30" y1="60" x2="290" y2="60" stroke="#f0eef8" stroke-width="1"/>
+              <line x1="30" y1="85" x2="290" y2="85" stroke="#f0eef8" stroke-width="1"/>
+              <!-- y-axis labels -->
+              <text x="24" y="13" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#c0bad6">100</text>
+              <text x="24" y="38" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#c0bad6">75</text>
+              <text x="24" y="63" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#c0bad6">50</text>
+              <text x="24" y="88" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#c0bad6">25</text>
+              <!-- area fill -->
+              <path d="M55,10 C85,10 100,10 120,10 C145,10 155,54 175,54 C195,54 210,10 230,10 C255,10 270,10 285,10 L285,90 L55,90 Z"
+                fill="url(#lineGrad)" opacity="0.18"/>
+              <!-- main line -->
+              <path d="M55,10 C85,10 100,10 120,10 C145,10 155,54 175,54 C195,54 210,10 230,10 C255,10 270,10 285,10"
+                fill="none" stroke="#6C23EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6C23EB"/>
+                  <stop offset="100%" stop-color="#6C23EB" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- data points -->
+              <circle cx="55"  cy="10" r="4" fill="white" stroke="#6C23EB" stroke-width="2"/>
+              <circle cx="120" cy="10" r="4" fill="white" stroke="#6C23EB" stroke-width="2"/>
+              <circle cx="175" cy="54" r="4" fill="#e65100" stroke="white"  stroke-width="2"/>
+              <circle cx="230" cy="10" r="4" fill="white" stroke="#6C23EB" stroke-width="2"/>
+              <circle cx="285" cy="10" r="4" fill="white" stroke="#6C23EB" stroke-width="2"/>
+              <!-- x-axis labels -->
+              <text x="55"  y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#c0bad6">May 28</text>
+              <text x="120" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#c0bad6">May 29</text>
+              <text x="175" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#e65100">Jun 1</text>
+              <text x="230" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#c0bad6">Jun 2</text>
+              <text x="285" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#c0bad6">Jun 19</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ EVALS  ▸  white ═════════════════════════════════════════════════ -->
+<div class="s-light">
+  <section class="inner section-pad fade-in" aria-labelledby="evals-heading">
+    <span class="eyebrow">Evaluation framework</span>
+    <h2 id="evals-heading">Five dimensions. One clear picture.</h2>
+    <p style="margin-top:1rem;max-width:600px;font-size:17px">
+      Every simulation run scores your system across five axes — giving you a reliable, repeatable measure of health that goes far beyond pass/fail.
+    </p>
+    <div class="eval-cards" role="list">
+      <div class="eval-card fade-in" role="listitem"><span class="eval-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h4>Accuracy</h4><p>Is the information the agent provides factually correct?</p></div>
+      <div class="eval-card fade-in" role="listitem"><span class="eval-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><h4>Completeness</h4><p>Does the agent fully address the customer's intent?</p></div>
+      <div class="eval-card fade-in" role="listitem"><span class="eval-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span><h4>Precision</h4><p>Is the response focused, or does it include irrelevant content?</p></div>
+      <div class="eval-card fade-in" role="listitem"><span class="eval-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h4>Relevance</h4><p>Does the answer match the actual question being asked?</p></div>
+      <div class="eval-card fade-in" role="listitem"><span class="eval-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6C23EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><h4>Resolution</h4><p>Does the interaction end with the customer's need met?</p></div>
+    </div>
+
+    <!-- ── Evaluation Detail product preview ── -->
+    <div class="eval-product-preview fade-in" aria-label="Evaluation detail view">
+      <div class="eval-preview-header">
+        <div class="eval-preview-title">Evaluation Detail</div>
+      </div>
+      <div class="eval-preview-body">
+        <div class="eval-preview-left">
+          <div class="eval-field-label">Intent</div>
+          <div class="eval-field-box">Book a flight from New York to Los Angeles for next Friday.</div>
+          <div class="eval-field-label">Snippet Source</div>
+          <div class="eval-field-box">Knowledge base — Flight Booking Workflow v2.3</div>
+          <div class="eval-field-label">Snippet Source URL</div>
+          <div class="eval-field-box" style="color:#6C23EB;font-size:12px">https://kb.bespoken.ai/workflows/flight-booking</div>
+        </div>
+        <div class="eval-preview-right">
+          <div class="hbar-chart-title">Overall Metrics</div>
+          <div class="hbar-row">
+            <span class="hbar-name">Accuracy</span>
+            <div class="hbar-track"><div class="hbar-fill col-a" id="hb1" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv1">78%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Completeness</span>
+            <div class="hbar-track"><div class="hbar-fill col-b" id="hb2" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv2">53%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Precision</span>
+            <div class="hbar-track"><div class="hbar-fill col-a" id="hb3" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv3">82%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Relevance</span>
+            <div class="hbar-track"><div class="hbar-fill col-b" id="hb4" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv4">74%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Resolution</span>
+            <div class="hbar-track"><div class="hbar-fill col-a" id="hb5" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv5">68%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Responsiveness</span>
+            <div class="hbar-track"><div class="hbar-fill col-b" id="hb6" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv6">91%</span>
+          </div>
+          <div class="hbar-row">
+            <span class="hbar-name">Robustness</span>
+            <div class="hbar-track"><div class="hbar-fill col-a" id="hb7" style="width:0%"></div></div>
+            <span class="hbar-val" id="hv7">85%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /eval product preview -->
+  </section>
+</div>
+
+
+<!-- ══ TIERS  ▸  dark → fade white ════════════════════════════════════ -->
+<div class="s-dark">
+  <div id="tiers" class="inner section-pad fade-in" aria-labelledby="tiers-heading">
+    <span class="eyebrow">Testing tiers</span>
+    <h2 id="tiers-heading">Depth vs. speed vs. cost — you control the mix</h2>
+    <p style="margin-top:1rem;max-width:660px;font-size:17px">
+      Every test tier measures something different. The deeper you go, the more realistic — and the more expensive. Bespoken runs all three, in the proportion that makes sense for your system.
+    </p>
+    <div class="tiers-wrap">
+      <div class="tier-block" role="list">
+        <div class="tier-card t1 fade-in" role="listitem">
+          <div class="tier-top">
+            <h4 class="tier-name">End-to-End</h4>
+            <div class="tier-bars">
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Depth</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+              </div>
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Speed</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg"></span><span class="seg"></span></div>
+              </div>
+            </div>
+          </div>
+          <p>Interacts with your full system exactly as a real user would — voice channel, speech recognition, AI logic, and response. The most realistic test you can run.</p>
+        </div>
+        <div class="tier-card t2 fade-in" role="listitem">
+          <div class="tier-top">
+            <h4 class="tier-name">Integration</h4>
+            <div class="tier-bars">
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Depth</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div>
+              </div>
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Speed</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></div>
+              </div>
+            </div>
+          </div>
+          <p>Bypasses the transport layer and hits your API directly. Enables parallel testing with broad coverage — without the overhead of a full call.</p>
+        </div>
+        <div class="tier-card t3 fade-in" role="listitem">
+          <div class="tier-top">
+            <h4 class="tier-name">Component</h4>
+            <div class="tier-bars">
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Depth</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg"></span><span class="seg"></span></div>
+              </div>
+              <div class="tier-bar-row">
+                <span class="tier-bar-label">Speed</span>
+                <div class="tier-bar-segs"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></div>
+              </div>
+            </div>
+          </div>
+          <p>Tests individual components — ASR, NLU, or LLM — in isolation. Maximum scale, minimum noise. Pinpoints exactly which layer broke.</p>
+        </div>
+      </div>
+
+      <div class="tiers-cta fade-in">
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:600;color:#fff">Become a beta partner</div>
+          <div class="beta-points">
+            <span class="beta-pt">Potentially no additional cost on utterances</span>
+            <span class="beta-pt">Dedicated time and support from our team</span>
+            <span class="beta-pt">We're looking for actively engaged partners</span>
+          </div>
+        </div>
+        <a href="https://bespoken-demo.youcanbook.me/" class="btn-primary" style="flex-shrink:0;white-space:nowrap">Schedule a demo →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ CASE STUDY  ▸  white ════════════════════════════════════════════ -->
+<div class="s-light">
+  <section id="case-study" class="inner section-pad fade-in" aria-labelledby="cs-heading">
+    <span class="eyebrow">Case study</span>
+    <h2 id="cs-heading">What teams achieve with Bespoken</h2>
+    <div class="case-block">
+      <div>
+        <span class="case-tag">Case study</span>
+        <div class="case-logo">dun <em>&amp;</em> bradstreet <span style="font-size:16px;color:var(--purple);font-family:var(--font-mono);margin-left:8px">× watsonx</span></div>
+        <blockquote>"With Bespoken, we are able to cover far more test scenarios than we could have manually."</blockquote>
+        <p class="case-attribution">— Lead Engineer, Dun &amp; Bradstreet</p>
+        <p style="font-size:14px;margin-top:1rem">An open-ended RAG + LLM webchat interface serving complex domain queries — tested at scale with persona-based simulation and zero integration overhead.</p>
+      </div>
+      <div class="stats-grid" role="list">
+        <div class="stat-card fade-in" role="listitem"><span class="stat-val">10k+</span><span class="stat-desc">Simulated test cases run automatically</span></div>
+        <div class="stat-card fade-in" role="listitem"><span class="stat-val">100+</span><span class="stat-desc">Equivalent manual testing hours per day</span></div>
+        <div class="stat-card fade-in" role="listitem"><span class="stat-val">$5M+</span><span class="stat-desc">Worth of equivalent manual testing hours</span></div>
+        <div class="stat-card fade-in" role="listitem"><span class="stat-val">5×</span><span class="stat-desc">Productivity gains for the QA team</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══ TIMELINE  ▸  dark → fade white ═════════════════════════════════ -->
+<div class="s-dark">
+  <div class="inner section-pad fade-in" aria-labelledby="timeline-heading">
+    <span class="eyebrow">How we get started</span>
+    <h2 id="timeline-heading">Up and running in three weeks</h2>
+    <p style="margin-top:1rem;font-size:17px">Bespoken leads the initial setup and configuration. Your team takes full ownership from there — with our support whenever you need to go deeper.</p>
+    <div class="timeline" role="list">
+      <div class="timeline-step fade-in" role="listitem">
+        <div class="timeline-dot" aria-hidden="true">01</div>
+        <span class="timeline-duration">Weeks 1–2</span>
+        <h3>Exploratory testing &amp; simulation</h3>
+        <p>We identify scope, source personas, run initial simulations, and evaluate results together.</p>
+        <span class="timeline-who">Bespoken AI</span>
+      </div>
+      <div class="timeline-step fade-in" role="listitem">
+        <div class="timeline-dot" aria-hidden="true">02</div>
+        <span class="timeline-duration">Week 3</span>
+        <h3>Training &amp; handoff</h3>
+        <p>We train your team on the platform and hand over curated test suites and evaluation reports.</p>
+        <span class="timeline-who">Your team</span>
+      </div>
+      <div class="timeline-step fade-in" role="listitem">
+        <div class="timeline-dot" aria-hidden="true">03</div>
+        <span class="timeline-duration">Ongoing</span>
+        <h3>Regression &amp; evolution</h3>
+        <p>Your team runs continuous regression tests. As your system evolves, new simulations keep you ahead of issues.</p>
+        <span class="timeline-who">Your team + Bespoken</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ CTA  ▸  white ═══════════════════════════════════════════════════ -->
+<div class="s-light">
+  <section id="get-started" class="inner section-pad fade-in" aria-labelledby="cta-heading">
+    <div class="cta-wrap">
+      <span class="eyebrow" style="justify-content:center">Become a beta partner</span>
+      <h2 id="cta-heading">Ready to launch your agentic AI with confidence?</h2>
+      <p>We're working with a select group of actively engaged beta partners. All features are included in your existing plan — pricing is based on usage only. No extra cost to get started.</p>
+      <div class="cta-actions">
+        <a href="https://dashboard.bespoken.ai/signup"    class="btn-primary">Fill out our short form →</a>
+        <a href="https://bespoken-demo.youcanbook.me/"     class="btn-secondary" style="color:var(--text-muted-on-light);border-color:rgba(108,35,235,0.3)">Talk to the team</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══ SCRIPTS ══════════════════════════════════════════════════════════ -->
+<script>
+/* ── Confidence score animation ── */
+function animateConfidence() {
+  var target=99.9, duration=2200, start=performance.now();
+  var scoreEl=document.getElementById('confScore');
+  var barEl=document.getElementById('confBar');
+  var metrics={mAcc:92,mComp:88,mPrec:95,mRel:91,mRes:94};
+  function tick(now){
+    var elapsed=now-start, progress=Math.min(elapsed/duration,1);
+    var eased=1-Math.pow(1-progress,3), val=target*eased;
+    scoreEl.innerHTML=(val>=99.9?'99.9':val.toFixed(1))+'<span>%</span>';
+    barEl.style.width=val+'%';
+    Object.keys(metrics).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){var v=Math.round(metrics[id]*eased);el.textContent=v>0?v:'–';}
+    });
+    if(progress<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ── Dataset bar chart animation ── */
+function animateBars(){
+  [{id:'bf1',pct:72},{id:'bf2',pct:82},{id:'bf3',pct:91},{id:'bf4',pct:100}].forEach(function(b,i){
+    setTimeout(function(){
+      var el=document.getElementById(b.id);
+      if(el){el.style.transition='height 1.2s cubic-bezier(.22,1,.36,1)';el.style.height=b.pct+'%';el.classList.add('lit');}
+    },i*150);
+  });
+}
+
+/* ── Eval horizontal bars animation ── */
+function animateHBars(){
+  var bars=[
+    {id:'hb1',val:'78%',pct:78},{id:'hb2',val:'53%',pct:53},{id:'hb3',val:'82%',pct:82},
+    {id:'hb4',val:'74%',pct:74},{id:'hb5',val:'68%',pct:68},{id:'hb6',val:'91%',pct:91},
+    {id:'hb7',val:'85%',pct:85}
+  ];
+  bars.forEach(function(b,i){
+    setTimeout(function(){
+      var el=document.getElementById(b.id);
+      if(el){el.style.width=b.pct+'%';}
+    },i*80);
+  });
+}
+
+/* ── IntersectionObserver for fade-in + chart triggers ── */
+var obs=new IntersectionObserver(function(e){
+  e.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('visible'); });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(function(el){obs.observe(el);});
+
+var chartObs=new IntersectionObserver(function(e){
+  e.forEach(function(x){if(x.isIntersecting){animateBars();chartObs.unobserve(x.target);}});
+},{threshold:0.3});
+var chart=document.getElementById('datasetChart');
+if(chart)chartObs.observe(chart);
+
+var hbarObs=new IntersectionObserver(function(e){
+  e.forEach(function(x){if(x.isIntersecting){animateHBars();hbarObs.unobserve(x.target);}});
+},{threshold:0.3});
+var hb=document.getElementById('hb1');
+if(hb)hbarObs.observe(hb.closest('.eval-product-preview')||hb);
+
+window.addEventListener('load',function(){setTimeout(animateConfidence,600);});
+</script>
+</div>

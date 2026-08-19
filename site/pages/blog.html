@@ -1,0 +1,63 @@
+---
+author: John Kelvie
+date: 2025-04-10
+layout: layout
+permalink: /blog/
+title: Blog
+---
+<style>
+  .blogs {
+    column-gap: 3vw;
+    margin-left: var(--margin-x);
+    margin-right: var(--margin-x);
+    row-gap: 3vh;
+  }
+
+  .blogs .card {
+    background-color: white;
+    border-radius: 2vh;
+    border-width: 2px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .blogs .summary {
+    font-family: Open Sans;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 2vh;
+    margin-left: 2vh;
+    margin-right: 2vh;
+    margin-top: 1vh;
+    text-align: left;
+  }
+
+  .blogs .title {
+    font-family: Poppins;
+    font-size: 24px;
+    font-weight: 700;
+    margin-left: 2vh;
+    margin-right: 2vh;
+    margin-top: 2vh;
+    text-align: left;
+  }
+
+  @media (width >= 120rem) {
+    .blogs {
+      margin-left: var(--margin-x-big);
+      margin-right: var(--margin-x-big);
+    }
+  }
+</style>
+<div>
+  <div class="section-margin-top title">News and Perspectives from Our Team</div>
+  <div class="blogs grid grid-cols-2 section-margin-top section-margin-bottom max-md:grid-cols-1">
+    {% for post in collections.blog %}
+      <div class="card" onclick="window.open('{{ post.permalink }}', '_self')">
+        <div class="thumbnail focus-top"><img src="{{ post.cardURL }}" alt="{{ post.title }}"/></div>
+        <div class="title">{{ post.title }}</div>
+        <div class="summary">{{ post.summary }}</div>
+      </div>
+    {% endfor %}
+    </div>
+</div>

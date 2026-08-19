@@ -1,0 +1,68 @@
+---
+author: John Kelvie
+date: 2025-04-10
+layout: layout
+permalink: /case-studies/
+title: Case Studies
+---
+<style>
+  .case-studies {
+    column-gap: 3vw;
+    margin-left: var(--margin-x);
+    margin-right: var(--margin-x);
+    row-gap: 3vh;
+  }
+
+  .case-studies .card {
+    /* background-color: white; */
+    border-radius: 2vh;
+    border-width: 2px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .case-studies .summary {
+    font-family: Open Sans;
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 2vh;
+    margin-top: 1vh;
+    text-align: left;
+  }
+
+  .case-studies .title {
+    font-family: Poppins;
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 2vh;
+    text-align: left;
+  }
+
+  @media (width >= 120rem) {
+    .case-studies {
+      margin-left: var(--margin-x-big);
+      margin-right: var(--margin-x-big);
+    }
+  }
+</style>
+<div>
+  <div class="section-margin-top title">Case Studies</div>
+  <div class="case-studies grid grid-cols-2 section-margin-top section-margin-bottom max-md:grid-cols-1">
+    {%- for post in collections.caseStudy | reverse -%}
+      <div class="bg-(--primary-color-dark)  card flex flex-col h-[50vh]" onclick="window.open('{{ post.permalink }}', '_self')">
+        <div class="card-top h-[60%] text-white px-5">
+          <div class="title !mx-0">{{ post.customer }} - {{ post.platform }} Case Study</div>
+          <div class="headline mb-5 !text-left">{{ post.data["testing-type"] }} for {{ post.channel }}</div>
+          <div class="summary">{{ post.summary }}</div>
+        </div>
+        <div class="bg-white grid grid-cols-2 h-[40%] logos py-10 px-5 space-x-4">
+          <div class="my-auto"><img class="max-h-[10vh]" src="{{ post.logo}}" /></div>
+          <div class="my-auto w-[60%]">
+          {% if post.platform == "Genesys" %}<img src="/static/image/logo-genesys-transparent.png" />{% endif %}
+          </div>
+        </div>
+
+      </div>
+    {%- endfor -%}
+  </ul>
+</div>
